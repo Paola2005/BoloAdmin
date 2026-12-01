@@ -4,6 +4,12 @@ Sistema web académico para administrar un establecimiento de bolos. Construido 
 
 La fuente de verdad de requisitos es [`docs/sdd/especificacion-sdd.md`](docs/sdd/especificacion-sdd.md).
 
+![BoloAdmin — Landing y panel neon](docs/evidencias/motion/01-landing-hero.png)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Paola2005/BoloAdmin)
+
+> El botón abre el blueprint en Render para crear el despliegue en plan gratuito. La URL pública de la app aparece en el dashboard de Render después de aplicarlo; no se publica una URL inventada.
+
 ## Estado actual
 
 **Sprint 1, Sprint 2 y Sprint 3 completos y verificados; preparado para Render.com; RBAC reforzado; Landing pública, reservas, disponibilidad, turnos, pagos y reportes operativos.** Incluye login con autorización real por 7 roles, maestros, reservas con código único y control de cruces, turnos, pagos con abonos y saldo, reportes de ingresos/reservas/ocupación con datos reales y persistencia comprobada tras reinicio. Las **73 pruebas automatizadas** pasan (23 del Sprint 3, incluidas 8 de auditoría) y el smoke HTTP completo fue verificado. La Landing y el panel mantienen la identidad visual cyberpunk premium con negro profundo, morado eléctrico, fucsia neón, cian, gradientes, glow, glassmorphism e ilustraciones SVG locales.
