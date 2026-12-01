@@ -5,28 +5,28 @@ PASS | Registro público crea cuenta
 PASS | Login respeta URL guardada (/reservas)
 PASS | Portal del cliente
 PASS | Formulario de reserva del cliente
-PASS | Cliente crea reserva | RES-E9E5A9A3D0
+PASS | Cliente crea reserva | RES-5C04AEB1F3
 PASS | Reserva aparece en historial del cliente
 PASS | Cliente cancela reserva y conserva historial
 PASS | Panel administrativo
 PASS | Formulario alta pista
-PASS | Admin crea pista | P-QA-20261124205644
+PASS | Admin crea pista | P-QA-20261201083232
 PASS | Formulario alta tarifa
 PASS | Admin crea tarifa
 PASS | Formulario alta cliente
 PASS | Admin crea cliente
 PASS | Formulario alta reserva recepción
-PASS | Recepción crea reserva | RES-B6D2B47624
+PASS | Recepción crea reserva | RES-CA1492CB6D
 PASS | Detalle muestra estado de pago y enlace admin
 PASS | Admin consulta usuarios
-PASS | Coordinador consulta turnos
-PASS | Coordinador inicia turno | 5
-PASS | Coordinador finaliza turno | FINALIZADO
 PASS | Cajero consulta pagos
 PASS | Pago cero rechazado en UI
 PASS | Cajero registra abono parcial
 PASS | Cajero completa pago
 PASS | Consulta por reserva con dos abonos
+PASS | Coordinador consulta turnos
+PASS | Coordinador inicia turno | 9
+PASS | Coordinador finaliza turno | FINALIZADO
 PASS | Gerente abre reporte ingresos
 PASS | Gerente abre reporte reservas
 PASS | Gerente abre reporte ocupacion
@@ -39,4 +39,4 @@ PASS | Cajero sí entra a pagos
 PASS | Admin sí entra a reportes
 PASS | Landing sigue disponible al final
 RESUMEN | PASS=40 | FAIL=0
-DATOS | cliente=flujo.qa.20261124205644@boloadmin.test | reservaCliente=RES-E9E5A9A3D0 | reservaAdmin=RES-B6D2B47624 | pista=P-QA-20261124205644 | tarifa=Tarifa QA 20261124205644 | fechaCliente=2027-08-03 | fechaAdmin=2028-01-02
+DATOS | cliente=flujo.qa.20261201083232@boloadmin.test | reservaCliente=RES-5C04AEB1F3 | reservaAdmin=RES-CA1492CB6D | pista=P-QA-20261201083232 | tarifa=Tarifa QA 20261201083232 | fechaCliente=2027-07-15 | fechaAdmin=2027-10-26

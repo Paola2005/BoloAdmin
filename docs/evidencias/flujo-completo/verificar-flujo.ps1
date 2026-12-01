@@ -70,6 +70,10 @@ function Sql {
     return $salida
 }
 
+$pistaDisponible = (Sql "SELECT id_pista FROM pistas WHERE estado='DISPONIBLE' ORDER BY id_pista LIMIT 1").Trim()
+$tarifaActiva = (Sql "SELECT id_tarifa FROM tarifas WHERE activa=TRUE ORDER BY id_tarifa LIMIT 1").Trim()
+if (-not $pistaDisponible -or -not $tarifaActiva) { throw 'No hay pista disponible o tarifa activa en la base de desarrollo.' }
+
 function Estado-Http {
     param($Session, [string]$Url)
     try {
@@ -112,7 +116,7 @@ $formReserva = Invoke-WebRequest -Uri "$base/reservas" -WebSession $cliente -Use
 Assert-Step "Formulario de reserva del cliente" ($formReserva.Content -match 'pistaId' -and $formReserva.Content -match 'tarifaId')
 
 $reservaCliente = Post-Form $cliente "$base/reservas" "$base/reservas" @{
-    pistaId = '2'; tarifaId = '1'; fecha = $fechaCliente; horaInicio = '18:00'
+    pistaId = $pistaDisponible; tarifaId = $tarifaActiva; fecha = $fechaCliente; horaInicio = '18:00'
 }
 $codigoCliente = Codigo-Reserva $reservaCliente.Content
 Assert-Step "Cliente crea reserva" ($codigoCliente -ne '') $codigoCliente
@@ -157,7 +161,7 @@ $idClienteQA = (Sql "SELECT id_cliente FROM clientes WHERE correo='$correo'").Tr
 $nuevaReserva = Invoke-WebRequest -Uri "$base/recepcion/reservas/nueva" -WebSession $admin -UseBasicParsing
 Assert-Step "Formulario alta reserva recepción" ($nuevaReserva.Content -match 'clienteId' -and $nuevaReserva.Content -match 'jugadores')
 $crearReserva = Post-Form $admin "$base/recepcion/reservas" "$base/recepcion/reservas/nueva" @{
-    clienteId = $idClienteQA; pistaId = '1'; tarifaId = '1'; fecha = $fechaAdmin
+    clienteId = $idClienteQA; pistaId = $pistaDisponible; tarifaId = $tarifaActiva; fecha = $fechaAdmin
     horaInicio = '10:00'; horaFin = '11:00'; jugadores = '2'
 }
 $codigoAdmin = Codigo-Reserva $crearReserva.Content
@@ -169,18 +173,9 @@ Assert-Step "Detalle muestra estado de pago y enlace admin" ($detalleReserva.Con
 $usuarios = Invoke-WebRequest -Uri "$base/usuarios" -WebSession $admin -UseBasicParsing
 Assert-Step "Admin consulta usuarios" ($usuarios.Content -match 'usuarios|Usuarios')
 
-# ---------------------------------------------------------- COORDINADOR
-$coordinador = Login 'coordinador@boloadmin.test' 'coord123'
-$panelTurnos = Invoke-WebRequest -Uri "$base/turnos" -WebSession $coordinador -UseBasicParsing
-Assert-Step "Coordinador consulta turnos" ($panelTurnos.Content -match 'Turnos|turnos')
-$iniciar = Post-Form $coordinador "$base/turnos/iniciar/$idReservaAdmin" "$base/turnos" @{}
-$idTurno = (Sql "SELECT id_turno FROM turnos_juego WHERE id_reserva=$idReservaAdmin").Trim()
-Assert-Step "Coordinador inicia turno" ($idTurno -ne '') $idTurno
-$finalizar = Post-Form $coordinador "$base/turnos/$idTurno/finalizar" "$base/turnos" @{}
-$estadoTurno = (Sql "SELECT estado FROM turnos_juego WHERE id_turno=$idTurno").Trim()
-Assert-Step "Coordinador finaliza turno" ($estadoTurno -eq 'FINALIZADO') $estadoTurno
-
 # ---------------------------------------------------------------- CAJERO
+# El cobro se registra antes de finalizar el turno: una reserva FINALIZADA
+# ya no admite pagos nuevos (regla añadida en la auditoría).
 $cajero = Login 'cajero@boloadmin.test' 'caja123'
 $listaPagos = Invoke-WebRequest -Uri "$base/pagos" -WebSession $cajero -UseBasicParsing
 Assert-Step "Cajero consulta pagos" ($listaPagos.StatusCode -eq 200)
@@ -198,6 +193,17 @@ $pago2 = Post-Form $cajero "$base/pagos" "$base/pagos/nuevo" @{
 Assert-Step "Cajero completa pago" ($pago2.Content -match 'Pagada' -and $pago2.Content -match '45000')
 $porReserva = Invoke-WebRequest -Uri "$base/pagos/reserva/$idReservaAdmin" -WebSession $cajero -UseBasicParsing
 Assert-Step "Consulta por reserva con dos abonos" ($porReserva.Content -match '20000' -and $porReserva.Content -match '25000')
+
+# ---------------------------------------------------------- COORDINADOR
+$coordinador = Login 'coordinador@boloadmin.test' 'coord123'
+$panelTurnos = Invoke-WebRequest -Uri "$base/turnos" -WebSession $coordinador -UseBasicParsing
+Assert-Step "Coordinador consulta turnos" ($panelTurnos.Content -match 'Turnos|turnos')
+$iniciar = Post-Form $coordinador "$base/turnos/iniciar/$idReservaAdmin" "$base/turnos" @{}
+$idTurno = (Sql "SELECT id_turno FROM turnos_juego WHERE id_reserva=$idReservaAdmin").Trim()
+Assert-Step "Coordinador inicia turno" ($idTurno -ne '') $idTurno
+$finalizar = Post-Form $coordinador "$base/turnos/$idTurno/finalizar" "$base/turnos" @{}
+$estadoTurno = (Sql "SELECT estado FROM turnos_juego WHERE id_turno=$idTurno").Trim()
+Assert-Step "Coordinador finaliza turno" ($estadoTurno -eq 'FINALIZADO') $estadoTurno
 
 # ---------------------------------------------------------------- GERENTE
 $gerente = Login 'gerente@boloadmin.test' 'gerente123'
