@@ -57,7 +57,7 @@ El archivo `src/main/resources/application-local.properties` contiene las creden
 
 El repositorio incluye `render.yaml` y `Dockerfile`. Render no tiene runtime Java nativo, por eso la app se despliega como contenedor Docker y MySQL corre como servicio privado con disco persistente.
 
-1. En Render: **New → Blueprint** y seleccionar este repositorio.
+1. En Render: **New → Blueprint** y seleccionar este repositorio, o usar el enlace directo: https://render.com/deploy?repo=https://github.com/Paola2005/BoloAdmin
 2. El blueprint crea:
    - `boloadmin-mysql`: MySQL 8 privado, base `boloadmin`, usuario `boloadmin` y contraseña generada.
    - `boloadmin`: web service Docker con health check en `/login`.
