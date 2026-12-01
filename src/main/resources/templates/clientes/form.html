@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Clientes', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> RECEPCIÓN // FICHA DE CLIENTE</span>
+            <h2 class="module-title" th:text="${clienteId != null} ? 'Editar cliente' : 'Nuevo cliente'">Nuevo cliente</h2>
+            <p class="module-subtitle">Nombre y teléfono son obligatorios. El correo, si se informa, no puede repetirse.</p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/clientes}"><i class="bi bi-arrow-left me-1"></i>Volver al listado</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-8">
+            <div class="glass-panel table-card">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-kicker">DATOS DE CONTACTO</span>
+                        <h2 class="panel-title">Información del cliente</h2>
+                    </div>
+                    <span class="chip chip--cyan">SDD-05</span>
+                </div>
+
+                <form th:action="${actionUrl}" th:object="${clienteForm}" method="post" novalidate class="p-3 p-md-4">
+
+                    <div th:if="${#fields.hasErrors('nombre') or #fields.hasErrors('telefono') or #fields.hasErrors('correo')}"
+                         class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Revisa los campos marcados antes de guardar.
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                            <input type="text" id="nombre" class="form-control" th:field="*{nombre}"
+                                   maxlength="150" required />
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('nombre')}"
+                                 th:errors="*{nombre}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="telefono" class="form-label">Teléfono <span class="text-danger">*</span></label>
+                            <input type="tel" id="telefono" class="form-control" th:field="*{telefono}"
+                                   maxlength="30" required />
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('telefono')}"
+                                 th:errors="*{telefono}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="correo" class="form-label">Correo electrónico</label>
+                            <input type="email" id="correo" class="form-control" th:field="*{correo}"
+                                   maxlength="180" />
+                            <div class="form-text">Opcional. Si se informa, debe ser válido y único.</div>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('correo')}"
+                                 th:errors="*{correo}"></div>
+                        </div>
+
+                        <div class="col-12 d-flex flex-column flex-sm-row gap-2 pt-2">
+                            <button type="submit" class="btn btn-neon">
+                                <i class="bi bi-save me-2"></i>
+                                <span th:text="${clienteId != null} ? 'Guardar cambios' : 'Registrar cliente'">Registrar cliente</span>
+                            </button>
+                            <a class="btn btn-ghost" th:href="@{/clientes}">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

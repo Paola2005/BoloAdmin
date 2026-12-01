@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layouts/main :: html(title='Detalle de reserva', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> RECEPCIÓN // DETALLE DE RESERVA</span>
+            <h2 class="module-title" th:text="${reserva.codigo}">RES-0000000001</h2>
+            <p class="module-subtitle">Información persistida y estado operativo de la reserva.</p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/recepcion/reservas}"><i class="bi bi-arrow-left me-1"></i>Volver al listado</a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-7">
+            <div class="glass-panel table-card h-100">
+                <div class="panel-head">
+                    <div><span class="panel-kicker">RESERVA</span><h2 class="panel-title">Datos registrados</h2></div>
+                    <span class="badge-estado"
+                          th:classappend="${reserva.estado.name() == 'CONFIRMADA' or reserva.estado.name() == 'FINALIZADA' ? 'badge-disponible' : (reserva.estado.name() == 'EN_CURSO' ? 'badge-mantenimiento' : 'badge-fuera')}"
+                          th:text="${reserva.estado.etiqueta}">Confirmada</span>
+                </div>
+                <ul class="list-unstyled mb-0 p-3 p-md-4">
+                    <li class="mb-3"><span class="text-secondary small d-block">Cliente</span>
+                        <strong th:text="${reserva.cliente != null ? reserva.cliente.nombre : (reserva.usuario != null ? reserva.usuario.nombre : 'Sin titular')}">Cliente</strong></li>
+                    <li class="mb-3"><span class="text-secondary small d-block">Pista</span>
+                        <strong th:text="${reserva.pista.codigo}">P-01</strong></li>
+                    <li class="mb-3"><span class="text-secondary small d-block">Tarifa</span>
+                        <strong th:text="${reserva.tarifa.nombre} + ' · ' + ${reserva.tarifa.duracionMinutos} + ' min'">60 minutos</strong></li>
+                    <li class="mb-3"><span class="text-secondary small d-block">Fecha y horario</span>
+                        <strong th:text="${reserva.fecha} + ' · ' + ${reserva.horaInicio} + ' a ' + ${reserva.horaFin}">2026-11-24 · 15:00 a 16:00</strong></li>
+                    <li class="mb-3"><span class="text-secondary small d-block">Jugadores</span>
+                        <strong th:text="${reserva.jugadores}">1</strong></li>
+                    <li class="mb-3"><span class="text-secondary small d-block">Registrada el</span>
+                        <strong th:text="${reserva.creadaEn}">2026-11-24 10:00</strong></li>
+                    <li><span class="text-secondary small d-block">Estado de pago</span>
+                        <strong th:text="${estadoPago}">Pendiente</strong>
+                        <span class="text-secondary small ms-2"
+                              th:text="${'Saldo: $' + #numbers.formatDecimal(saldoPendiente, 1, 2)}">Saldo: $0.00</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="glass-panel table-card h-100">
+                <div class="panel-head">
+                    <div><span class="panel-kicker">OPERACIÓN</span><h2 class="panel-title">Turno de juego</h2></div>
+                    <span class="chip chip--cyan" th:text="${turno != null ? turno.estado.etiqueta : 'SIN TURNO'}">SIN TURNO</span>
+                </div>
+                <div class="p-3 p-md-4">
+                    <p th:if="${turno == null}" class="module-subtitle mb-0">
+                        Esta reserva todavía no tiene un turno iniciado.
+                    </p>
+                    <ul th:if="${turno != null}" class="list-unstyled mb-0">
+                        <li class="mb-3"><span class="text-secondary small d-block">Inicio real</span>
+                            <strong th:text="${turno.horaInicioReal}">2026-11-24 15:02</strong></li>
+                        <li><span class="text-secondary small d-block">Fin real</span>
+                            <strong th:text="${turno.horaFinReal != null ? turno.horaFinReal : 'Pendiente'}">Pendiente</strong></li>
+                    </ul>
+
+                    <div class="d-flex flex-column gap-2 mt-4"
+                         sec:authorize="hasAnyRole('ADMIN_GENERAL','RECEPCIONISTA')">
+                        <a th:if="${reserva.estado.name() == 'CONFIRMADA'}"
+                           class="btn btn-outline-primary w-100"
+                           th:href="@{/recepcion/reservas/{id}/editar(id=${reserva.id})}">
+                            <i class="bi bi-pencil me-1"></i>Modificar reserva
+                        </a>
+                        <form th:if="${reserva.estado.name() == 'CONFIRMADA'}"
+                              th:action="@{/recepcion/reservas/{id}/cancelar(id=${reserva.id})}"
+                              method="post" onsubmit="return confirm('¿Cancelar esta reserva?');">
+                            <button type="submit" class="btn btn-outline-danger w-100">
+                                <i class="bi bi-x-circle me-1"></i>Cancelar reserva
+                            </button>
+                        </form>
+                        <a sec:authorize="hasRole('ADMIN_GENERAL')"
+                           class="btn btn-outline-primary w-100"
+                           th:href="@{/pagos/reserva/{id}(id=${reserva.id})}">
+                            <i class="bi bi-cash-coin me-1"></i>Ver pagos y saldo
+                        </a>
+                    </div>
+
+                    <form th:if="${reserva.estado.name() == 'CONFIRMADA'}"
+                          sec:authorize="hasAnyRole('ADMIN_GENERAL','COORDINADOR_PISTAS')"
+                          th:action="@{/turnos/iniciar/{reservaId}(reservaId=${reserva.id})}"
+                          method="post" class="mt-2">
+                        <button type="submit" class="btn btn-neon w-100">
+                            <i class="bi bi-play-fill me-1"></i>Iniciar turno
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

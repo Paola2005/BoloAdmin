@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layouts/main :: html(title='Tarifas', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> OPERACIÓN // TARIFAS</span>
+            <h2 class="module-title">Catálogo de tarifas</h2>
+            <p class="module-subtitle">Consulta precios, duración y disponibilidad de los servicios.</p>
+        </div>
+        <div class="module-counter" aria-label="Total de tarifas">
+            <span class="module-counter__value" th:text="${#lists.size(tarifas)}">0</span>
+            <span class="module-counter__label">TARIFAS</span>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card">
+        <div class="card-header">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-8">
+                    <form th:action="@{/tarifas}" method="get" class="filter-form">
+                        <input type="search" name="q" class="form-control"
+                               placeholder="Buscar tarifa" th:value="${q}" aria-label="Buscar tarifas" />
+                        <button type="submit" class="btn btn-outline-primary">
+                            <i class="bi bi-search"></i><span class="d-none d-sm-inline"> Buscar</span>
+                        </button>
+                    </form>
+                </div>
+                <div class="col-12 col-md-4 text-md-end">
+                    <a class="btn btn-neon w-100 w-md-auto" sec:authorize="hasRole('ADMIN_GENERAL')"
+                       th:href="@{/tarifas/nueva}">
+                        <i class="bi bi-plus-lg me-1"></i>Nueva tarifa
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Duración</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th class="text-end" sec:authorize="hasRole('ADMIN_GENERAL')">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="tarifa : ${tarifas}">
+                    <td class="fw-semibold" th:text="${tarifa.nombre}">60 minutos</td>
+                    <td th:text="${tarifa.duracionMinutos} + ' min'">60 min</td>
+                    <td th:text="${'$' + #numbers.formatDecimal(tarifa.precio, 1, 2)}">$45.00</td>
+                    <td>
+                        <span class="badge-estado"
+                              th:classappend="${tarifa.activa} ? 'badge-activa' : 'badge-inactiva'"
+                              th:text="${tarifa.activa} ? 'Activa' : 'Inactiva'">Activa</span>
+                    </td>
+                    <td class="text-end" sec:authorize="hasRole('ADMIN_GENERAL')">
+                        <a class="btn btn-sm btn-ghost"
+                           th:href="@{/tarifas/{id}/editar(id=${tarifa.id})}" title="Editar tarifa">
+                            <i class="bi bi-pencil"></i><span class="d-none d-lg-inline"> Editar</span>
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(tarifas)}">
+                    <td colspan="5" class="empty-state">
+                        No hay tarifas que coincidan con la búsqueda.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

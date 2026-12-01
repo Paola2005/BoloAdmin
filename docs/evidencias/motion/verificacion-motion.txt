@@ -1,0 +1,15 @@
+﻿PASS | Recurso /css/motion.css | HTTP 200
+PASS | Recurso /js/motion.js | HTTP 200
+PASS | Landing motion-enhanced
+PASS | Barra de progreso
+PASS | Aura de cursor
+PASS | Hero reveal visible
+PASS | Gradiente animado del título | motion-gradient
+PASS | Progreso avanza al desplazar | 40.8028%
+PASS | Panel motion-enhanced
+PASS | Tarjetas escalonadas
+PASS | Filas de tabla escalonadas
+PASS | Barrido animado de tabla | motion-sweep
+PASS | Sin errores de consola JS
+RESUMEN | PASS=13 | FAIL=0
+PASS | reducedMotion respetado | tarjetas visibles y sin aura de cursor

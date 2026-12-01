@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Reporte de ingresos', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> REPORTES // INGRESOS</span>
+            <h2 class="module-title">Ingresos del establecimiento</h2>
+            <p class="module-subtitle">
+                Total calculado con los pagos realmente registrados en la base de datos.
+                Selecciona una fecha o un rango para acotar la consulta.
+            </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-ghost" th:href="@{/reportes/reservas}"><i class="bi bi-calendar2-week me-1"></i>Reservas</a>
+            <a class="btn btn-ghost" th:href="@{/reportes/ocupacion}"><i class="bi bi-grid-3x3-gap me-1"></i>Ocupación</a>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card mb-3">
+        <div class="card-header">
+            <form th:action="@{/reportes/ingresos}" method="get" class="filter-form w-100">
+                <div class="filter-field">
+                    <label for="desde" class="form-label">Desde</label>
+                    <input type="date" id="desde" name="desde" class="form-control" th:value="${desde}" />
+                </div>
+                <div class="filter-field">
+                    <label for="hasta" class="form-label">Hasta</label>
+                    <input type="date" id="hasta" name="hasta" class="form-control" th:value="${hasta}" />
+                </div>
+                <button type="submit" class="btn btn-neon">
+                    <i class="bi bi-funnel me-1"></i>Filtrar
+                </button>
+                <a class="btn btn-ghost" th:href="@{/reportes/ingresos}">Limpiar</a>
+            </form>
+        </div>
+        <div class="p-3 pt-0">
+            <div th:if="${error}" class="alert alert-danger mb-0" role="alert"
+                 th:text="${error}">La fecha inicial no puede ser posterior a la final.</div>
+        </div>
+    </div>
+
+    <div class="row g-3 stat-grid">
+        <div class="col-12 col-sm-6 col-xl-4 reveal">
+            <article class="stat-card stat-card--pink">
+                <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-cash-coin"></i></span><span class="stat-chip">TOTAL</span></div>
+                <div class="stat-label">Ingresos del periodo</div>
+                <div class="stat-value" th:text="${'$' + #numbers.formatDecimal(totalIngresos, 1, 2)}">$0.00</div>
+                <div class="stat-meta"><span>Suma real de pagos</span></div>
+            </article>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-4 reveal">
+            <article class="stat-card stat-card--cyan">
+                <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-receipt"></i></span><span class="stat-chip">MOVIMIENTOS</span></div>
+                <div class="stat-label">Pagos registrados</div>
+                <div class="stat-value" th:text="${cantidadPagos}">0</div>
+                <div class="stat-meta"><span>Filas incluidas en el reporte</span></div>
+            </article>
+        </div>
+        <div class="col-12 col-xl-4 reveal">
+            <article class="stat-card stat-card--violet">
+                <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-calendar-range"></i></span><span class="stat-chip">PERIODO</span></div>
+                <div class="stat-label">Rango consultado</div>
+                <div class="stat-value stat-value--sm" th:text="${desde != null or hasta != null ? (desde != null ? desde : 'inicio') + ' → ' + (hasta != null ? hasta : 'fin') : 'Todos los pagos'}">Todos los pagos</div>
+                <div class="stat-meta"><span>Filtro aplicado a la fecha de pago</span></div>
+            </article>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card">
+        <div class="panel-head">
+            <div><span class="panel-kicker">DETALLE // PAGOS</span><h2 class="panel-title">Movimientos incluidos</h2></div>
+            <span class="chip chip--cyan" th:text="${cantidadPagos} + ' registro(s)'">0 registros</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Fecha de pago</th>
+                    <th>Reserva</th>
+                    <th>Cliente</th>
+                    <th>Pista</th>
+                    <th>Medio</th>
+                    <th class="text-end">Valor</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pago : ${pagos}">
+                    <td th:text="${fechasPago[pago.id] != null ? fechasPago[pago.id] : pago.fechaPago}">2026-11-24 20:25</td>
+                    <td class="fw-semibold" th:text="${pago.reserva.codigo}">RES-0000000001</td>
+                    <td th:text="${pago.reserva.cliente != null ? pago.reserva.cliente.nombre : (pago.reserva.usuario != null ? pago.reserva.usuario.nombre : 'Sin titular')}">Cliente</td>
+                    <td th:text="${pago.reserva.pista.codigo}">P-01</td>
+                    <td><span class="badge-estado badge-disponible" th:text="${pago.medioPago.etiqueta}">Efectivo</span></td>
+                    <td class="text-end fw-semibold" th:text="${'$' + #numbers.formatDecimal(pago.valor, 1, 2)}">$0.00</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pagos)}">
+                    <td colspan="6" class="empty-state">No hay pagos en el periodo seleccionado.</td>
+                </tr>
+                </tbody>
+                <tfoot th:if="${!#lists.isEmpty(pagos)}">
+                <tr>
+                    <th colspan="5" class="text-end">Total del periodo</th>
+                    <th class="text-end" th:text="${'$' + #numbers.formatDecimal(totalIngresos, 1, 2)}">$0.00</th>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

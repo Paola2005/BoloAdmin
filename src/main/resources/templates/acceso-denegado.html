@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Acceso denegado', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-7">
+            <div class="denial-card glass-panel">
+                <div class="denial-icon" aria-hidden="true">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <span class="eyebrow eyebrow--pink">SECURITY // ACCESS DENIED</span>
+                <h2>No tienes permiso para ver esta sección</h2>
+                <p>
+                    Tu rol no está autorizado para realizar esta operación.
+                    Si necesitas acceso, solicítalo al administrador general.
+                </p>
+                <a class="btn btn-neon" th:href="@{/dashboard}">
+                    <i class="bi bi-speedometer2 me-2"></i>Volver al panel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

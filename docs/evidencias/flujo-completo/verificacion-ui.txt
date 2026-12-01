@@ -1,0 +1,20 @@
+PASS | Landing carga
+PASS | RESERVAR AHORA lleva a login
+PASS | Login admin autentica | http://localhost:8080/reservas?continue
+PASS | Admin recibe 403 en portal cliente (RBAC esperado) | http://localhost:8080/reservas?continue
+PASS | Dashboard accesible
+PASS | MenÃº /dashboard navega y renderiza | http://localhost:8080/dashboard
+PASS | MenÃº /pistas navega y renderiza | http://localhost:8080/pistas
+PASS | MenÃº /tarifas navega y renderiza | http://localhost:8080/tarifas
+PASS | MenÃº /clientes navega y renderiza | http://localhost:8080/clientes
+PASS | MenÃº /recepcion/reservas navega y renderiza | http://localhost:8080/recepcion/reservas
+PASS | MenÃº /disponibilidad navega y renderiza | http://localhost:8080/disponibilidad
+PASS | MenÃº /turnos navega y renderiza | http://localhost:8080/turnos
+PASS | MenÃº /pagos navega y renderiza | http://localhost:8080/pagos
+PASS | MenÃº /reportes/ingresos navega y renderiza | http://localhost:8080/reportes/ingresos
+PASS | MenÃº /reportes/reservas navega y renderiza | http://localhost:8080/reportes/reservas
+PASS | MenÃº /reportes/ocupacion navega y renderiza | http://localhost:8080/reportes/ocupacion
+PASS | MenÃº /usuarios navega y renderiza | http://localhost:8080/usuarios
+PASS | MenÃº /mi-perfil navega y renderiza | http://localhost:8080/mi-perfil
+PASS | Sin errores de consola JS
+RESUMEN | PASS=19 | FAIL=0

@@ -1,0 +1,536 @@
+/* =========================================================
+   BoloAdmin — Capa de movimiento adicional
+   Se carga después de boloadmin.css / landing.css.
+   Todas las animaciones respetan prefers-reduced-motion.
+   ========================================================= */
+
+:root {
+    --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* --------------------------- Progreso de lectura ---------------------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #8b5cf6, #22d3ee 55%, #ff2bd6);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+    pointer-events: none;
+    transition: width 0.12s linear;
+}
+
+/* --------------------------- Aura que sigue al cursor ----------------- */
+.cursor-aura {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 520px;
+    height: 520px;
+    margin: -260px 0 0 -260px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(34, 211, 238, 0.1) 0%,
+        rgba(255, 43, 214, 0.06) 38%,
+        transparent 68%);
+    filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(var(--mx, -2000px), var(--my, -2000px), 0);
+    transition: opacity 0.4s ease;
+}
+
+body.has-pointer .cursor-aura {
+    opacity: 1;
+}
+
+/* --------------------------- Escalonado de entrada -------------------- */
+.motion-enhanced .reveal {
+    transition-delay: calc(var(--motion-index, 0) * 55ms);
+}
+
+@keyframes motion-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motion-title {
+    from { opacity: 0; transform: translateY(-10px) scale(0.985); filter: blur(6px); }
+    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes motion-panel {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes motion-alert {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes motion-sweep {
+    from { transform: translateX(-130%) rotate(8deg); }
+    to   { transform: translateX(130%) rotate(8deg); }
+}
+
+@keyframes motion-gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+@keyframes motion-stat-glow {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+    50%      { transform: translate3d(-8px, 6px, 0) scale(1.12); opacity: 1; }
+}
+
+@keyframes motion-lane-glow {
+    0%, 100% { opacity: 0.28; transform: translateX(-50%) scale(1); }
+    50%      { opacity: 0.5; transform: translateX(-50%) scale(1.16); }
+}
+
+@keyframes motion-badge {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.18); }
+}
+
+@keyframes motion-clock {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.045); color: #fff; text-shadow: 0 0 14px var(--cyan); }
+    100% { transform: scale(1); }
+}
+
+/* Títulos con entrada cinematográfica */
+.motion-enhanced .hero-title,
+.motion-enhanced .module-title,
+.motion-enhanced .section-title,
+.motion-enhanced .login-title {
+    animation: motion-title 0.75s var(--motion-ease) backwards;
+}
+
+/* Paneles principales */
+.motion-enhanced .dashboard-hero,
+.motion-enhanced .login-card,
+.motion-enhanced .error-card,
+.motion-enhanced .client-portal,
+.motion-enhanced .denial-card,
+.motion-enhanced .cta-band,
+.motion-enhanced .contact-card {
+    animation: motion-panel 0.6s var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-index, 0) * 45ms);
+}
+
+/* Filas de tabla con escalonado */
+.motion-enhanced .table tbody tr {
+    animation: motion-rise 0.45s var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-index, 0) * 35ms);
+}
+
+/* Elementos internos que no son .reveal */
+.motion-enhanced .tariff-item,
+.motion-enhanced .donut-legend > div,
+.motion-enhanced .contact-social > a {
+    animation: motion-rise 0.5s var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-index, 0) * 45ms);
+}
+
+/* Alertas */
+.motion-enhanced .alert {
+    animation: motion-alert 0.4s var(--motion-ease) backwards;
+}
+
+/* Badges con respiración sutil */
+.motion-enhanced .badge-estado {
+    animation: motion-badge 3.4s ease-in-out infinite;
+    animation-delay: calc(var(--motion-index, 0) * 120ms);
+}
+
+/* Barras de indicadores */
+.motion-enhanced .stat-card::after {
+    animation: motion-stat-glow 6s ease-in-out infinite;
+}
+
+.motion-enhanced .lane-card__glow {
+    animation: motion-lane-glow 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--motion-index, 0) * 320ms);
+}
+
+/* Barras de coeficiente y capacidad ya animan su ancho; ahora brillan al cargar */
+.motion-enhanced .stat-meter span,
+.motion-enhanced .capacity-track span {
+    filter: drop-shadow(0 0 6px currentColor);
+}
+
+/* --------------------------- Botones con brillo ----------------------- */
+.motion-enhanced .btn-neon,
+.motion-enhanced .btn-primary,
+.motion-enhanced .landing-btn--primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.motion-enhanced .btn-neon::before,
+.motion-enhanced .btn-primary::before,
+.motion-enhanced .landing-btn--primary::before {
+    content: "";
+    position: absolute;
+    inset: -40% -70%;
+    z-index: 0;
+    background: linear-gradient(100deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 66%);
+    pointer-events: none;
+    transform: translateX(-120%) rotate(8deg);
+}
+
+.motion-enhanced .btn-neon:hover::before,
+.motion-enhanced .btn-primary:hover::before,
+.motion-enhanced .landing-btn--primary:hover::before {
+    animation: motion-sweep 0.75s ease;
+}
+
+.motion-enhanced .btn-neon::after,
+.motion-enhanced .btn-primary::after,
+.motion-enhanced .landing-btn--primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(220px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+        rgba(255, 255, 255, 0.22), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.motion-enhanced .btn-neon:hover::after,
+.motion-enhanced .btn-primary:hover::after,
+.motion-enhanced .landing-btn--primary:hover::after {
+    opacity: 1;
+}
+
+.motion-enhanced .btn-neon > *,
+.motion-enhanced .btn-primary > *,
+.motion-enhanced .landing-btn--primary > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------- Menú lateral ----------------------------- */
+.motion-enhanced .sidebar .nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    border-radius: 0 3px 3px 0;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    transform: translateY(-50%);
+    transition: height 0.28s var(--motion-ease);
+}
+
+.motion-enhanced .sidebar .nav-link.active::before {
+    height: 62%;
+}
+
+.motion-enhanced .nav-link:hover .nav-icon i {
+    animation: motion-rise 0.32s var(--motion-ease);
+}
+
+/* --------------------------- Borde animado de tablas ------------------ */
+.motion-enhanced .table-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -35%;
+    width: 35%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    pointer-events: none;
+    animation: motion-sweep 7s linear infinite;
+}
+
+/* --------------------------- Landing ---------------------------------- */
+.motion-enhanced .hero__title span,
+.motion-enhanced .section-title span {
+    background-size: 200% 200%;
+    animation: motion-gradient 9s ease infinite;
+}
+
+.motion-enhanced .login-title span {
+    animation: motion-clock 3.2s ease-in-out infinite;
+}
+
+.motion-enhanced .hero__inner {
+    will-change: transform;
+}
+
+/* --------------------------- Reloj y overlays ------------------------- */
+.motion-enhanced .live-clock.tick {
+    animation: motion-clock 0.35s ease;
+}
+
+.motion-enhanced .modal-content {
+    animation: motion-panel 0.25s var(--motion-ease) backwards;
+}
+
+.motion-enhanced .dropdown-menu {
+    animation: motion-rise 0.18s var(--motion-ease) backwards;
+}
+
+/* =========================================================
+   Ronda 2 — microinteracciones y movimiento adicional
+   ========================================================= */
+
+/* --------------------------- Barrido de carga ------------------------- */
+.page-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    pointer-events: none;
+    background: linear-gradient(100deg,
+        transparent 0%,
+        rgba(34, 211, 238, 0.1) 38%,
+        rgba(255, 43, 214, 0.16) 58%,
+        transparent 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.page-wipe.is-active {
+    animation: motion-wipe 0.85s var(--motion-ease) forwards;
+}
+
+@keyframes motion-wipe {
+    0%   { transform: scaleX(0); opacity: 1; }
+    45%  { transform: scaleX(1); opacity: 0.9; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* --------------------------- Ripple al hacer clic --------------------- */
+.motion-enhanced .btn,
+.motion-enhanced .landing-btn,
+.motion-enhanced .demo-credential,
+.motion-enhanced .btn-logout {
+    position: relative;
+    overflow: hidden;
+}
+
+.motion-ripple {
+    position: absolute;
+    z-index: 1;
+    width: var(--ripple-size, 120px);
+    height: var(--ripple-size, 120px);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    animation: motion-ripple 0.65s ease-out forwards;
+}
+
+@keyframes motion-ripple {
+    to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* --------------------------- Inclinación 3D --------------------------- */
+.motion-enhanced .glass-card,
+.motion-enhanced .stat-card {
+    transform-style: preserve-3d;
+    transition: transform 0.3s var(--motion-ease), border-color 0.3s ease,
+                box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.motion-enhanced .glass-card.is-tilting,
+.motion-enhanced .stat-card.is-tilting {
+    transform: perspective(900px)
+        rotateX(var(--rx, 0deg))
+        rotateY(var(--ry, 0deg))
+        translateY(-6px);
+}
+
+/* --------------------------- Entradas escalonadas --------------------- */
+.motion-enhanced .sidebar .nav-link,
+.motion-enhanced .sidebar .nav-section,
+.motion-enhanced .sidebar-status,
+.motion-enhanced .brand,
+.motion-enhanced .topbar-title,
+.motion-enhanced .topbar-actions > *,
+.motion-enhanced .hero-copy > *,
+.motion-enhanced .hero-actions > *,
+.motion-enhanced .login-metrics > *,
+.motion-enhanced .demo-credentials > *,
+.motion-enhanced .landing-nav__actions > *,
+.motion-enhanced .landing-menu .nav-link,
+.motion-enhanced .contact-social > a,
+.motion-enhanced .landing-footer a:not(.landing-brand),
+.motion-enhanced .landing-footer__bottom > *,
+.motion-enhanced .stat-card__top > *,
+.motion-enhanced .stat-label,
+.motion-enhanced .stat-value,
+.motion-enhanced .stat-meta,
+.motion-enhanced .form-actions > * {
+    animation: motion-rise 0.5s var(--motion-ease) backwards;
+    animation-delay: calc(var(--motion-index, 0) * 45ms);
+}
+
+.motion-enhanced .section-title {
+    animation:
+        motion-title 0.75s var(--motion-ease) backwards,
+        motion-clip 0.9s var(--motion-ease) forwards;
+}
+
+@keyframes motion-clip {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+/* --------------------------- Indicadores ------------------------------ */
+@keyframes motion-meter {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+.motion-enhanced .stat-meter span,
+.motion-enhanced .capacity-track span {
+    transform-origin: left center;
+    animation: motion-meter 1.1s var(--motion-ease) 0.2s backwards;
+}
+
+@keyframes motion-float-soft {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+.motion-enhanced .empty-state {
+    animation: motion-float-soft 3.2s ease-in-out infinite;
+}
+
+.motion-enhanced .hero__side-card {
+    animation:
+        motion-panel 0.7s var(--motion-ease) 0.15s backwards,
+        motion-float-soft 5s ease-in-out 0.9s infinite;
+}
+
+@keyframes motion-brand-wiggle {
+    0%, 100% { transform: rotate(-6deg) scale(1); }
+    50%      { transform: rotate(6deg) scale(1.07); }
+}
+
+.motion-enhanced .brand:hover .brand-mark,
+.motion-enhanced .landing-brand:hover .landing-brand__mark {
+    animation: motion-brand-wiggle 0.65s var(--motion-ease);
+}
+
+/* --------------------------- Formularios ------------------------------ */
+.motion-enhanced .form-label {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.motion-enhanced :is(form, div, .col):has(.form-control:focus) > .form-label,
+.motion-enhanced :is(form, div, .col):has(.form-select:focus) > .form-label {
+    color: var(--cyan);
+    transform: translateX(3px);
+}
+
+@keyframes motion-focus {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.4); }
+    100% { box-shadow: 0 0 0 0.7rem rgba(34, 211, 238, 0); }
+}
+
+.motion-enhanced .form-control:focus,
+.motion-enhanced .form-select:focus {
+    animation: motion-focus 1.2s ease-out;
+}
+
+.motion-enhanced .form-control.is-filled {
+    animation: motion-badge 2.4s ease-in-out infinite;
+}
+
+/* --------------------------- Hover de tarjetas ------------------------ */
+.motion-enhanced .stat-card:hover .stat-icon,
+.motion-enhanced .service-card:hover .service-card__icon {
+    animation: motion-brand-wiggle 0.6s var(--motion-ease);
+}
+
+.motion-enhanced .tariff-item:hover .price-tag,
+.motion-enhanced .tariff-card:hover .tariff-card__price span {
+    animation: motion-clock 0.45s ease;
+}
+
+/* --------------------------- Landing extra ---------------------------- */
+@keyframes motion-lane-lines {
+    to { background-position: 0 36px, 0 36px, 0 38px; }
+}
+
+.motion-enhanced .lane-card__visual::before {
+    animation: motion-lane-lines 4s linear infinite;
+}
+
+@keyframes motion-featured {
+    0%, 100% { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34), var(--landing-glow-fuchsia); }
+    50%      { box-shadow: 0 28px 72px rgba(0, 0, 0, 0.4), 0 0 42px rgba(255, 43, 214, 0.58); }
+}
+
+.motion-enhanced .tariff-card--featured {
+    animation: motion-featured 3.2s ease-in-out infinite;
+}
+
+@keyframes motion-number-float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); opacity: 0.75; }
+    50%      { transform: translateY(-8px) rotate(3deg); opacity: 1; }
+}
+
+.motion-enhanced .step-card__number {
+    animation: motion-number-float 4s ease-in-out infinite;
+    animation-delay: calc(var(--motion-index, 0) * 400ms);
+}
+
+.motion-enhanced .section-kicker i,
+.motion-enhanced .cta-band__kicker i {
+    animation: motion-brand-wiggle 4s ease-in-out infinite;
+}
+
+/* --------------------------- Aura y progreso -------------------------- */
+@keyframes motion-hue {
+    to { filter: blur(4px) hue-rotate(28deg); }
+}
+
+.motion-enhanced .cursor-aura {
+    animation: motion-hue 8s ease-in-out infinite alternate;
+}
+
+@keyframes motion-progress-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+    50%      { box-shadow: 0 0 20px rgba(255, 43, 214, 0.75); }
+}
+
+.motion-enhanced .scroll-progress {
+    animation: motion-progress-glow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .motion-enhanced *,
+    .motion-enhanced *::before,
+    .motion-enhanced *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .scroll-progress { transition: none; animation: none; }
+    .cursor-aura { display: none; }
+    .page-wipe { display: none; }
+    .motion-enhanced .table-card::after,
+    .motion-enhanced .lane-card__visual::before,
+    .motion-enhanced .tariff-card--featured,
+    .motion-enhanced .step-card__number,
+    .motion-enhanced .empty-state,
+    .motion-enhanced .hero__side-card,
+    .motion-enhanced .cursor-aura { animation: none !important; }
+}

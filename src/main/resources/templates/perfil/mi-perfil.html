@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Mi perfil', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> CUENTA // PROPIA</span>
+            <h2 class="module-title">Mi perfil</h2>
+            <p class="module-subtitle">Datos de la cuenta con la que iniciaste sesión. Sin identificadores en la URL.</p>
+        </div>
+        <div class="module-counter" aria-label="Rol asignado">
+            <span class="module-counter__value"><i class="bi bi-shield-check"></i></span>
+            <span class="module-counter__label">RBAC</span>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-8 reveal">
+            <div class="glass-panel table-card">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-kicker">SESIÓN // IDENTIDAD</span>
+                        <h2 class="panel-title">Información personal</h2>
+                    </div>
+                    <span class="chip chip--cyan">SOLO LECTURA</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <tbody>
+                        <tr>
+                            <th scope="row" class="w-25 text-secondary">Nombre</th>
+                            <td class="fw-semibold" th:text="${usuario.nombre}">Nombre completo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-secondary">Correo</th>
+                            <td th:text="${usuario.correo}">correo@boloadmin.test</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-secondary">Rol</th>
+                            <td>
+                                <span class="badge-estado badge-disponible" th:text="${usuario.rol.etiqueta}">Rol</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-secondary">Estado</th>
+                            <td>
+                                <span class="badge-estado"
+                                      th:classappend="${usuario.activo} ? 'badge-activa' : 'badge-inactiva'"
+                                      th:text="${usuario.activo} ? 'Activo' : 'Inactivo'">Activo</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4 reveal">
+            <div class="glass-panel table-card">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-kicker">SEGURIDAD // ACCESO</span>
+                        <h2 class="panel-title">Aislamiento de datos</h2>
+                    </div>
+                </div>
+                <p class="module-subtitle mb-0">
+                    Esta vista se construye con la identidad de la sesión. No existe parámetro de URL que permita
+                    consultar el perfil de otra persona.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

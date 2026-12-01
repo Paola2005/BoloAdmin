@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Mis reservas', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> RESERVAS // NUEVA SOLICITUD</span>
+            <h2 class="module-title">Reserva tu pista</h2>
+            <p class="module-subtitle">La disponibilidad se calcula sobre reservas reales almacenadas en MySQL.</p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/}">
+            <i class="bi bi-house-door me-1"></i>Ver la Landing
+        </a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-xl-7">
+            <div class="glass-panel table-card">
+                <div class="panel-head">
+                    <div><span class="panel-kicker">PASO 01 // 03</span><h2 class="panel-title">Datos de la reserva</h2></div>
+                    <span class="chip chip--cyan">BLOQUES DISPONIBLES</span>
+                </div>
+
+                <form th:action="@{/reservas}" th:object="${reservaForm}" method="post" novalidate>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="pistaId" class="form-label">Pista</label>
+                            <select id="pistaId" class="form-select" th:field="*{pistaId}">
+                                <option value="">Selecciona una pista</option>
+                                <option th:each="pista : ${pistas}"
+                                        th:value="${pista.id}"
+                                        th:text="|${pista.codigo} · ${pista.capacidad} jugadores|">P-01</option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('pistaId')}"
+                                 th:errors="*{pistaId}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="tarifaId" class="form-label">Tarifa</label>
+                            <select id="tarifaId" class="form-select" th:field="*{tarifaId}">
+                                <option value="">Selecciona una tarifa</option>
+                                <option th:each="tarifa : ${tarifas}"
+                                        th:value="${tarifa.id}"
+                                        th:text="|${tarifa.nombre} · ${tarifa.duracionMinutos} min · ${#numbers.formatDecimal(tarifa.precio, 1, 2)}|">
+                                    60 minutos
+                                </option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('tarifaId')}"
+                                 th:errors="*{tarifaId}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="fecha" class="form-label">Fecha</label>
+                            <input type="date" id="fecha" class="form-control" th:field="*{fecha}"
+                                   th:min="${hoy}" required />
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('fecha')}"
+                                 th:errors="*{fecha}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="horaInicio" class="form-label">Horario</label>
+                            <select id="horaInicio" class="form-select" th:field="*{horaInicio}">
+                                <option value="">Selecciona un horario</option>
+                                <option th:each="hora : ${horarios}" th:value="${hora}" th:text="${hora}">10:00</option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('horaInicio')}"
+                                 th:errors="*{horaInicio}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="alert alert-info mb-0" role="alert">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                La hora de fin se calcula automáticamente con la duración de la tarifa.
+                                Un bloque ocupado no puede reservarse dos veces.
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-neon w-100 py-2">
+                                <i class="bi bi-calendar2-check me-2"></i>Confirmar reserva
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-5">
+            <div class="glass-panel table-card h-100">
+                <div class="panel-head">
+                    <div><span class="panel-kicker">CATÁLOGO // VIGENTE</span><h2 class="panel-title">Tarifas activas</h2></div>
+                </div>
+                <ul class="tariff-list">
+                    <li class="tariff-item" th:each="tarifa : ${tarifas}">
+                        <span class="tariff-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                        <div class="tariff-info">
+                            <strong th:text="${tarifa.nombre}">60 minutos</strong>
+                            <span th:text="${tarifa.duracionMinutos} + ' MIN'">60 MIN</span>
+                        </div>
+                        <span class="price-tag" th:text="${#numbers.formatDecimal(tarifa.precio, 1, 2)}">45.00</span>
+                    </li>
+                    <li class="empty-state" th:if="${#lists.isEmpty(tarifas)}">No hay tarifas activas.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card mt-3">
+        <div class="panel-head">
+            <div><span class="panel-kicker">HISTORIAL // CLIENTE</span><h2 class="panel-title">Mis reservas</h2></div>
+            <span class="chip chip--pink" th:text="${#lists.size(misReservas)} + ' REGISTROS'">0 REGISTROS</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr><th>Código</th><th>Fecha</th><th>Horario</th><th>Pista</th><th>Tarifa</th><th>Jug.</th><th>Estado</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="reserva : ${misReservas}">
+                    <td class="fw-semibold" th:text="${reserva.codigo}">RES-0000000001</td>
+                    <td th:text="${reserva.fecha}">2026-11-20</td>
+                    <td th:text="${reserva.horaInicio} + ' - ' + ${reserva.horaFin}">10:00 - 11:00</td>
+                    <td class="fw-semibold" th:text="${reserva.pista.codigo}">P-01</td>
+                    <td th:text="${reserva.tarifa.nombre}">60 minutos</td>
+                    <td th:text="${reserva.jugadores}">1</td>
+                    <td>
+                        <span class="badge-estado"
+                              th:classappend="${reserva.estado.name() == 'CONFIRMADA' or reserva.estado.name() == 'FINALIZADA' ? 'badge-disponible' : (reserva.estado.name() == 'EN_CURSO' ? 'badge-mantenimiento' : 'badge-fuera')}"
+                              th:text="${reserva.estado.etiqueta}">Confirmada</span>
+                    </td>
+                    <td>
+                        <form th:if="${reserva.estado.name() == 'CONFIRMADA'}"
+                              th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}"
+                              method="post"
+                              onsubmit="return confirm('¿Cancelar esta reserva?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(misReservas)}">
+                    <td colspan="8" class="empty-state">Aún no tienes reservas registradas.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

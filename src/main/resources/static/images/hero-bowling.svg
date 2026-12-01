@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05030f"/>
+      <stop offset="0.5" stop-color="#160a35"/>
+      <stop offset="1" stop-color="#030d22"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="40%" r="58%">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ff2bd6" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#05030f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#201045"/>
+      <stop offset="0.45" stop-color="#120b2f"/>
+      <stop offset="1" stop-color="#07071c"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ff2bd6"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="34%" cy="28%" r="72%">
+      <stop offset="0" stop-color="#ff8ae8"/>
+      <stop offset="0.35" stop-color="#ff2bd6"/>
+      <stop offset="0.75" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#1e0b3c"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#halo)"/>
+
+  <g opacity="0.35" fill="none" stroke="#22d3ee" stroke-width="1">
+    <path d="M0 170 H1600"/><path d="M0 220 H1600"/>
+    <path d="M0 270 H1600"/><path d="M0 320 H1600"/>
+    <path d="M0 370 H1600"/>
+  </g>
+
+  <g opacity="0.55" filter="url(#soft)">
+    <rect x="0" y="232" width="1600" height="5" fill="url(#rail)"/>
+    <rect x="0" y="252" width="1600" height="2" fill="#22d3ee"/>
+  </g>
+
+  <text x="800" y="122" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="58"
+        font-weight="800" letter-spacing="14" fill="#e9e5ff" opacity="0.85"
+        filter="url(#soft)">BOLOADMIN</text>
+  <text x="800" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="18"
+        letter-spacing="10" fill="#22d3ee" opacity="0.8">NEON BOWLING EXPERIENCE</text>
+
+  <path d="M655 260 L945 260 L1560 900 L40 900 Z" fill="url(#lane)" opacity="0.94"/>
+  <g fill="none" stroke="url(#rail)" stroke-width="3" opacity="0.8" filter="url(#soft)">
+    <path d="M655 260 L40 900"/>
+    <path d="M945 260 L1560 900"/>
+  </g>
+  <g fill="none" stroke="#8b5cf6" stroke-width="1.5" opacity="0.45">
+    <path d="M705 260 L420 900"/>
+    <path d="M755 260 L660 900"/>
+    <path d="M805 260 L800 900"/>
+    <path d="M855 260 L940 900"/>
+    <path d="M905 260 L1180 900"/>
+  </g>
+  <g fill="none" stroke="#ff2bd6" stroke-width="2" opacity="0.5" filter="url(#soft)">
+    <path d="M120 780 H1480"/>
+    <path d="M260 620 H1340"/>
+    <path d="M390 470 H1210"/>
+  </g>
+
+  <g transform="translate(800 205)" filter="url(#soft)">
+    <circle cx="0" cy="0" r="15" fill="#f8fbff" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="-27" cy="34" r="15" fill="#f8fbff" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="27" cy="34" r="15" fill="#f8fbff" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="-54" cy="68" r="15" fill="#f8fbff" stroke="#ff2bd6" stroke-width="2"/>
+    <circle cx="0" cy="68" r="15" fill="#f8fbff" stroke="#ff2bd6" stroke-width="2"/>
+    <circle cx="54" cy="68" r="15" fill="#f8fbff" stroke="#ff2bd6" stroke-width="2"/>
+    <circle cx="-81" cy="102" r="15" fill="#f8fbff" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="-27" cy="102" r="15" fill="#f8fbff" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="27" cy="102" r="15" fill="#f8fbff" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="81" cy="102" r="15" fill="#f8fbff" stroke="#8b5cf6" stroke-width="2"/>
+  </g>
+
+  <circle cx="1130" cy="670" r="122" fill="url(#ball)" filter="url(#glow)"/>
+  <circle cx="1092" cy="632" r="23" fill="#ffb3ef" opacity="0.85"/>
+  <circle cx="1175" cy="705" r="9" fill="#22d3ee" opacity="0.9"/>
+  <circle cx="1070" cy="730" r="7" fill="#22d3ee" opacity="0.75"/>
+  <path d="M1045 620 Q1130 545 1215 620" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="5"/>
+
+  <g opacity="0.5" filter="url(#soft)">
+    <path d="M80 120 L360 120" stroke="#ff2bd6" stroke-width="4"/>
+    <path d="M1240 120 L1520 120" stroke="#22d3ee" stroke-width="4"/>
+    <path d="M40 860 L300 860" stroke="#22d3ee" stroke-width="5"/>
+    <path d="M1300 860 L1560 860" stroke="#ff2bd6" stroke-width="5"/>
+  </g>
+</svg>

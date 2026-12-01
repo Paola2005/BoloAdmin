@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title=${pista.id == null ? 'Nueva pista' : 'Editar pista'}, content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> OPERACIÓN // PISTAS // REGISTRO</span>
+            <h2 class="module-title"
+                th:text="${pista.id == null ? 'Nueva pista' : 'Editar pista ' + pista.codigo}">
+                Nueva pista
+            </h2>
+            <p class="module-subtitle">Define el identificador, la capacidad y el estado operativo de la pista.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9 col-xl-8">
+            <div class="glass-panel table-card">
+                <div class="card-header">
+                    <span class="panel-kicker">FORMULARIO // PISTA</span>
+                    <h2 class="panel-title">Datos de la pista</h2>
+                </div>
+
+                <form th:action="${pista.id == null} ? @{/pistas} : @{/pistas/{id}(id=${pista.id})}"
+                      th:object="${pista}" method="post" class="p-3 p-lg-4">
+                    <input type="hidden" th:field="*{id}" th:if="${pista.id != null}" />
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="codigo" class="form-label">Código <span class="text-danger">*</span></label>
+                            <input type="text" id="codigo" class="form-control" th:field="*{codigo}"
+                                   th:classappend="${#fields.hasErrors('codigo')} ? 'is-invalid' : ''"
+                                   maxlength="20" placeholder="Ej. P-05" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('codigo')}"
+                                 th:errors="*{codigo}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="capacidad" class="form-label">Capacidad <span class="text-danger">*</span></label>
+                            <input type="number" id="capacidad" class="form-control" th:field="*{capacidad}"
+                                   th:classappend="${#fields.hasErrors('capacidad')} ? 'is-invalid' : ''"
+                                   min="1" placeholder="Ej. 4" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('capacidad')}"
+                                 th:errors="*{capacidad}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="estado" class="form-label">Estado <span class="text-danger">*</span></label>
+                            <select id="estado" class="form-select" th:field="*{estado}"
+                                    th:classappend="${#fields.hasErrors('estado')} ? 'is-invalid' : ''">
+                                <option th:each="estado : ${estados}"
+                                        th:value="${estado}"
+                                        th:text="${estado.etiqueta}">Disponible</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('estado')}"
+                                 th:errors="*{estado}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea id="descripcion" class="form-control" th:field="*{descripcion}"
+                                      th:classappend="${#fields.hasErrors('descripcion')} ? 'is-invalid' : ''"
+                                      rows="3" maxlength="300"
+                                      placeholder="Observaciones de la pista"></textarea>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('descripcion')}"
+                                 th:errors="*{descripcion}"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a class="btn btn-ghost" th:href="@{/pistas}">Cancelar</a>
+                        <button type="submit" class="btn btn-neon">
+                            <i class="bi bi-save me-1"></i>
+                            <span th:text="${pista.id == null} ? 'Crear pista' : 'Guardar cambios'">Crear pista</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

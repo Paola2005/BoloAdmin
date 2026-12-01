@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layouts/main :: html(title='Pistas', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> OPERACIÓN // PISTAS</span>
+            <h2 class="module-title">Control de pistas</h2>
+            <p class="module-subtitle">Supervisa capacidad, estado y disponibilidad de la pista en tiempo real.</p>
+        </div>
+        <div class="module-counter" aria-label="Total de pistas">
+            <span class="module-counter__value" th:text="${#lists.size(pistas)}">0</span>
+            <span class="module-counter__label">PISTAS</span>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card">
+        <div class="card-header">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-8">
+                    <form th:action="@{/pistas}" method="get" class="filter-form">
+                        <input type="search" name="q" class="form-control"
+                               placeholder="Buscar por código o descripción"
+                               th:value="${q}" aria-label="Buscar pistas" />
+                        <button type="submit" class="btn btn-outline-primary">
+                            <i class="bi bi-search"></i><span class="d-none d-sm-inline"> Buscar</span>
+                        </button>
+                    </form>
+                </div>
+                <div class="col-12 col-md-4 text-md-end">
+                    <a class="btn btn-neon w-100 w-md-auto" sec:authorize="hasRole('ADMIN_GENERAL')"
+                       th:href="@{/pistas/nueva}">
+                        <i class="bi bi-plus-lg me-1"></i>Nueva pista
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Capacidad</th>
+                    <th>Estado</th>
+                    <th>Descripción</th>
+                    <th class="text-end" sec:authorize="hasAnyRole('ADMIN_GENERAL','TECNICO_MANTENIMIENTO')">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pista : ${pistas}">
+                    <td class="fw-semibold" th:text="${pista.codigo}">P-01</td>
+                    <td th:text="${pista.capacidad} + ' personas'">4 personas</td>
+                    <td>
+                        <span class="badge-estado"
+                              th:classappend="${pista.estado.name() == 'DISPONIBLE' ? 'badge-disponible' : (pista.estado.name() == 'FUERA_DE_SERVICIO' ? 'badge-fuera' : 'badge-mantenimiento')}"
+                              th:text="${pista.estado.etiqueta}">Disponible</span>
+                    </td>
+                    <td class="text-secondary small" th:text="${pista.descripcion} ?: '—'">—</td>
+                    <td sec:authorize="hasAnyRole('ADMIN_GENERAL','TECNICO_MANTENIMIENTO')">
+                        <div class="d-flex justify-content-end align-items-center gap-2 flex-wrap">
+                            <a class="btn btn-sm btn-ghost"
+                               sec:authorize="hasRole('ADMIN_GENERAL')"
+                               th:href="@{/pistas/{id}/editar(id=${pista.id})}"
+                               title="Editar pista">
+                                <i class="bi bi-pencil"></i><span class="d-none d-lg-inline"> Editar</span>
+                            </a>
+
+                            <form th:action="@{/pistas/{id}/estado(id=${pista.id})}" method="post"
+                                  class="d-flex gap-1"
+                                  sec:authorize="hasRole('ADMIN_GENERAL')">
+                                <select class="form-select form-select-sm" name="estado"
+                                        aria-label="Cambiar estado de la pista">
+                                    <option th:each="estado : ${estados}"
+                                            th:value="${estado}"
+                                            th:text="${estado.etiqueta}"
+                                            th:selected="${estado == pista.estado}">Disponible</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary" title="Guardar estado">
+                                    <i class="bi bi-arrow-repeat"></i>
+                                </button>
+                            </form>
+
+                            <form th:action="@{/pistas/{id}/estado(id=${pista.id})}" method="post"
+                                  class="d-flex gap-1"
+                                  sec:authorize="hasRole('TECNICO_MANTENIMIENTO')">
+                                <input type="hidden" name="estado" value="MANTENIMIENTO" />
+                                <button type="submit" class="btn btn-sm btn-outline-warning"
+                                        title="Marcar pista en mantenimiento">
+                                    <i class="bi bi-tools"></i><span class="d-none d-lg-inline"> Mantenimiento</span>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pistas)}">
+                    <td colspan="5" class="empty-state">
+                        No hay pistas que coincidan con la búsqueda.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

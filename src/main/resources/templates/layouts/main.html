@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="html(title, content)"
+      lang="es"
+      data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#03040d">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title th:text="${title} + ' · BoloAdmin'">BoloAdmin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/css/boloadmin.css}" />
+    <link rel="stylesheet" th:href="@{/css/motion.css}" />
+</head>
+<body>
+<div class="cyber-bg" aria-hidden="true">
+    <span class="cyber-orb cyber-orb--violet"></span>
+    <span class="cyber-orb cyber-orb--cyan"></span>
+    <span class="cyber-orb cyber-orb--pink"></span>
+    <span class="cyber-grid"></span>
+    <span class="cyber-scanline"></span>
+</div>
+
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: sidebar}"></div>
+    <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="app-main">
+        <div th:replace="~{fragments/nav :: topbar(${title})}"></div>
+
+        <div class="app-content">
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span th:text="${success}">Operación correcta.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span th:text="${error}">Error.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+
+            <main th:replace="${content}"></main>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/boloadmin.js}"></script>
+<script th:src="@{/js/motion.js}"></script>
+</body>
+</html>

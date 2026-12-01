@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Política de privacidad · BoloAdmin</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/css/boloadmin.css}" />
+    <link rel="stylesheet" th:href="@{/css/motion.css}" />
+</head>
+<body class="login-page">
+<div class="cyber-bg" aria-hidden="true">
+    <span class="cyber-orb cyber-orb--violet"></span>
+    <span class="cyber-orb cyber-orb--cyan"></span>
+    <span class="cyber-grid"></span>
+</div>
+
+<div class="login-shell">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+            <article class="glass-panel p-4 p-md-5">
+                <a class="login-logo mb-4" th:href="@{/}" aria-label="Volver al inicio">
+                    <span class="brand-mark"><i class="bi bi-pin-angle-fill"></i></span>
+                    <span class="brand-copy">
+                        <span class="brand-name">Bolo<span>Admin</span></span>
+                        <span class="brand-sub">NEON BOWLING</span>
+                    </span>
+                </a>
+                <span class="eyebrow"><span class="pulse-dot"></span> INFORMACIÓN LEGAL</span>
+                <h1 class="module-title mt-3">Política de privacidad</h1>
+                <p class="module-subtitle">
+                    Este documento está preparado para publicar la política de privacidad definitiva del establecimiento.
+                    BoloAdmin no ha inventado datos legales, representantes ni canales de contacto.
+                </p>
+                <p class="module-subtitle">
+                    Las reservas se asocian a la cuenta de cliente autenticada. Los datos de pistas y tarifas
+                    se obtienen de la base de datos del sistema y se muestran sin modificar.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a class="btn btn-neon" th:href="@{/}"><i class="bi bi-house-door me-1"></i>Volver al inicio</a>
+                    <a class="btn btn-ghost" th:href="@{/terminos}">Términos y condiciones</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</div>
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/motion.js}"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="blBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#3d0f4f"/><stop offset="0.45" stop-color="#15082f"/><stop offset="1" stop-color="#04030e"/>
+    </radialGradient>
+    <radialGradient id="blBall" cx="34%" cy="28%" r="72%">
+      <stop offset="0" stop-color="#ffc0f3"/><stop offset="0.28" stop-color="#ff2bd6"/>
+      <stop offset="0.7" stop-color="#7c3aed"/><stop offset="1" stop-color="#180834"/>
+    </radialGradient>
+    <filter id="blGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="20" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="700" fill="url(#blBg)"/>
+  <g stroke="#22d3ee" stroke-width="1.5" opacity="0.18">
+    <path d="M0 100 H900"/><path d="M0 200 H900"/><path d="M0 300 H900"/>
+    <path d="M0 400 H900"/><path d="M0 500 H900"/><path d="M0 600 H900"/>
+    <path d="M100 0 V700"/><path d="M200 0 V700"/><path d="M300 0 V700"/>
+    <path d="M400 0 V700"/><path d="M500 0 V700"/><path d="M600 0 V700"/>
+    <path d="M700 0 V700"/><path d="M800 0 V700"/>
+  </g>
+  <circle cx="450" cy="350" r="210" fill="#ff2bd6" opacity="0.18" filter="url(#blGlow)"/>
+  <circle cx="450" cy="350" r="168" fill="url(#blBall)" filter="url(#blGlow)"/>
+  <circle cx="390" cy="288" r="32" fill="#ffd7f7" opacity="0.9"/>
+  <circle cx="530" cy="410" r="12" fill="#22d3ee" opacity="0.95"/>
+  <circle cx="372" cy="440" r="9" fill="#22d3ee" opacity="0.8"/>
+  <path d="M315 290 Q450 170 585 290" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="7"/>
+  <path d="M330 470 Q450 560 570 470" fill="none" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="5"/>
+</svg>

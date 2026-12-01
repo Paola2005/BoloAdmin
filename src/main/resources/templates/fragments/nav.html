@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<aside th:fragment="sidebar" class="sidebar" id="appSidebar">
+    <button type="button" class="sidebar-close" data-sidebar-close aria-label="Cerrar menú">
+        <i class="bi bi-x-lg"></i>
+    </button>
+
+    <a class="brand" th:href="@{/dashboard}" aria-label="Ir al panel de BoloAdmin">
+        <span class="brand-mark"><i class="bi bi-pin-angle-fill"></i></span>
+        <span class="brand-copy">
+            <span class="brand-name">Bolo<span>Admin</span></span>
+            <span class="brand-sub">NEON CONTROL SYSTEM</span>
+        </span>
+    </a>
+
+    <div class="sidebar-status">
+        <span class="status-dot"></span>
+        SISTEMA EN LÍNEA
+    </div>
+
+    <div class="nav-section">General</div>
+    <nav class="nav flex-column" aria-label="Navegación general">
+        <a class="nav-link" data-nav="/dashboard" th:href="@{/dashboard}">
+            <span class="nav-icon"><i class="bi bi-grid-1x2-fill"></i></span>
+            <span>Mi panel</span>
+        </a>
+        <a class="nav-link" data-nav="/mi-perfil" th:href="@{/mi-perfil}">
+            <span class="nav-icon"><i class="bi bi-person-badge"></i></span>
+            <span>Mi perfil</span>
+        </a>
+    </nav>
+
+    <div class="nav-section">Operación</div>
+    <nav class="nav flex-column" aria-label="Navegación operativa">
+        <a class="nav-link"
+           data-nav="/pistas"
+           sec:authorize="hasAnyRole('ADMIN_GENERAL','RECEPCIONISTA','COORDINADOR_PISTAS','TECNICO_MANTENIMIENTO','CLIENTE')"
+           th:href="@{/pistas}">
+            <span class="nav-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+            <span>Pistas</span>
+        </a>
+        <a class="nav-link"
+           data-nav="/tarifas"
+           sec:authorize="hasAnyRole('ADMIN_GENERAL','RECEPCIONISTA','CAJERO','CLIENTE')"
+           th:href="@{/tarifas}">
+            <span class="nav-icon"><i class="bi bi-cash-stack"></i></span>
+            <span>Tarifas</span>
+        </a>
+        <a class="nav-link"
+           data-nav="/reservas"
+           sec:authorize="hasRole('CLIENTE')"
+           th:href="@{/reservas}">
+            <span class="nav-icon"><i class="bi bi-calendar-check-fill"></i></span>
+            <span>Mis reservas</span>
+        </a>
+        <a class="nav-link"
+           data-nav="/recepcion/reservas"
+           sec:authorize="hasAnyRole('ADMIN_GENERAL','RECEPCIONISTA')"
+           th:href="@{/recepcion/reservas}">
+            <span class="nav-icon"><i class="bi bi-calendar2-week-fill"></i></span>
+            <span>Reservas</span>
+        </a>
+        <a class="nav-link"
+           data-nav="/clientes"
+           sec:authorize="hasAnyRole('ADMIN_GENERAL','RECEPCIONISTA')"
+           th:href="@{/clientes}">
+            <span class="nav-icon"><i class="bi bi-person-lines-fill"></i></span>
+            <span>Clientes</span>
+        </a>
+        <a class="nav-link"
+           data-nav="/disponibilidad"
+           sec:authorize="hasAnyRole('ADMIN_GENERAL','RECEPCIONISTA','COORDINADOR_PISTAS','CLIENTE')"
+           th:href="@{/disponibilidad}">
+            <span class="nav-icon"><i class="bi bi-calendar-range-fill"></i></span>
+            <span>Disponibilidad</span>
+        </a>
+        <a class="nav-link"
+           data-nav="/turnos"
+           sec:authorize="hasAnyRole('ADMIN_GENERAL','COORDINADOR_PISTAS')"
+           th:href="@{/turnos}">
+            <span class="nav-icon"><i class="bi bi-stopwatch-fill"></i></span>
+            <span>Turnos</span>
+        </a>
+        <a class="nav-link"
+           data-nav="/pagos"
+           sec:authorize="hasAnyRole('ADMIN_GENERAL','CAJERO')"
+           th:href="@{/pagos}">
+            <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+            <span>Pagos</span>
+        </a>
+    </nav>
+
+    <div class="nav-section" sec:authorize="hasAnyRole('ADMIN_GENERAL','GERENTE')">Análisis</div>
+    <nav class="nav flex-column" aria-label="Navegación de reportes"
+         sec:authorize="hasAnyRole('ADMIN_GENERAL','GERENTE')">
+        <a class="nav-link" data-nav="/reportes/ingresos" th:href="@{/reportes/ingresos}">
+            <span class="nav-icon"><i class="bi bi-graph-up-arrow"></i></span>
+            <span>Ingresos</span>
+        </a>
+        <a class="nav-link" data-nav="/reportes/reservas" th:href="@{/reportes/reservas}">
+            <span class="nav-icon"><i class="bi bi-calendar2-week"></i></span>
+            <span>Reporte reservas</span>
+        </a>
+        <a class="nav-link" data-nav="/reportes/ocupacion" th:href="@{/reportes/ocupacion}">
+            <span class="nav-icon"><i class="bi bi-grid-3x3-gap"></i></span>
+            <span>Ocupación</span>
+        </a>
+    </nav>
+
+    <div class="nav-section" sec:authorize="hasRole('ADMIN_GENERAL')">Administración</div>
+    <nav class="nav flex-column" aria-label="Navegación administrativa" sec:authorize="hasRole('ADMIN_GENERAL')">
+        <a class="nav-link" data-nav="/usuarios" th:href="@{/usuarios}">
+            <span class="nav-icon"><i class="bi bi-people-fill"></i></span>
+            <span>Usuarios</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn-logout">
+                <i class="bi bi-box-arrow-right"></i>
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+</aside>
+
+<header th:fragment="topbar(titulo)" class="topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button type="button"
+                class="icon-btn d-lg-none"
+                data-sidebar-toggle
+                aria-controls="appSidebar"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+            <i class="bi bi-list"></i>
+        </button>
+        <div>
+            <div class="topbar-kicker">BOLOADMIN // CONTROL SYSTEM</div>
+            <h1 class="topbar-title" th:text="${titulo}">Panel</h1>
+        </div>
+    </div>
+
+    <div class="topbar-actions">
+        <div class="live-clock d-none d-md-flex" aria-label="Hora actual">
+            <i class="bi bi-clock-history"></i>
+            <span data-live-clock>--:--:--</span>
+        </div>
+        <span class="role-pill" sec:authorize="isAuthenticated()"
+              th:text="${#authentication.authorities.iterator().next().authority.replace('ROLE_','')}">ROL</span>
+        <span class="role-pill" sec:authorize="!isAuthenticated()">INVITADO</span>
+        <div class="user-chip d-none d-sm-flex" sec:authorize="isAuthenticated()">
+            <span class="user-avatar"><i class="bi bi-person"></i></span>
+            <span class="user-name" sec:authentication="name">usuario</span>
+        </div>
+    </div>
+</header>
+
+</body>
+</html>

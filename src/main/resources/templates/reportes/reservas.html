@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Reporte de reservas', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> REPORTES // RESERVAS</span>
+            <h2 class="module-title">Reservas del periodo</h2>
+            <p class="module-subtitle">
+                Código, cliente, pista, horario, estado y total de cada reserva.
+                El estado de pago se calcula con los abonos registrados.
+            </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-ghost" th:href="@{/reportes/ingresos}"><i class="bi bi-cash-coin me-1"></i>Ingresos</a>
+            <a class="btn btn-ghost" th:href="@{/reportes/ocupacion}"><i class="bi bi-grid-3x3-gap me-1"></i>Ocupación</a>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card mb-3">
+        <div class="card-header">
+            <form th:action="@{/reportes/reservas}" method="get" class="filter-form w-100">
+                <div class="filter-field">
+                    <label for="desde" class="form-label">Desde</label>
+                    <input type="date" id="desde" name="desde" class="form-control" th:value="${desde}" />
+                </div>
+                <div class="filter-field">
+                    <label for="hasta" class="form-label">Hasta</label>
+                    <input type="date" id="hasta" name="hasta" class="form-control" th:value="${hasta}" />
+                </div>
+                <button type="submit" class="btn btn-neon">
+                    <i class="bi bi-funnel me-1"></i>Filtrar
+                </button>
+                <a class="btn btn-ghost" th:href="@{/reportes/reservas}">Limpiar</a>
+            </form>
+        </div>
+        <div class="p-3 pt-0">
+            <div th:if="${error}" class="alert alert-danger mb-0" role="alert"
+                 th:text="${error}">La fecha inicial no puede ser posterior a la final.</div>
+        </div>
+    </div>
+
+    <div class="row g-3 stat-grid">
+        <div class="col-12 col-sm-6 col-xl-3 reveal">
+            <article class="stat-card stat-card--cyan">
+                <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-calendar2-week"></i></span><span class="stat-chip">RESERVAS</span></div>
+                <div class="stat-label">Total del periodo</div>
+                <div class="stat-value" th:text="${totalReservas}">0</div>
+                <div class="stat-meta"><span>Reservas incluidas</span></div>
+            </article>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3 reveal">
+            <article class="stat-card stat-card--violet">
+                <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-receipt"></i></span><span class="stat-chip">IMPORTE</span></div>
+                <div class="stat-label">Total reservado</div>
+                <div class="stat-value" th:text="${'$' + #numbers.formatDecimal(totalImporteReservas, 1, 2)}">$0.00</div>
+                <div class="stat-meta"><span>Precio de tarifas</span></div>
+            </article>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3 reveal">
+            <article class="stat-card stat-card--blue">
+                <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-wallet2"></i></span><span class="stat-chip">PAGADO</span></div>
+                <div class="stat-label">Total abonado</div>
+                <div class="stat-value" th:text="${'$' + #numbers.formatDecimal(totalPagadoReservas, 1, 2)}">$0.00</div>
+                <div class="stat-meta"><span>Pagos reales</span></div>
+            </article>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3 reveal">
+            <article class="stat-card stat-card--pink">
+                <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-exclamation-diamond"></i></span><span class="stat-chip">SALDO</span></div>
+                <div class="stat-label">Pendiente de pago</div>
+                <div class="stat-value" th:text="${'$' + #numbers.formatDecimal(totalPendienteReservas, 1, 2)}">$0.00</div>
+                <div class="stat-meta"><span>Diferencia por cobrar</span></div>
+            </article>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card">
+        <div class="panel-head">
+            <div><span class="panel-kicker">DETALLE // RESERVAS</span><h2 class="panel-title">Reservas registradas</h2></div>
+            <span class="chip chip--pink" th:text="${desde != null or hasta != null ? (desde != null ? desde : 'inicio') + ' → ' + (hasta != null ? hasta : 'fin') : 'Histórico completo'}">Histórico completo</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Cliente</th>
+                    <th>Pista</th>
+                    <th>Fecha</th>
+                    <th>Horario</th>
+                    <th>Estado</th>
+                    <th class="text-end">Total</th>
+                    <th class="text-end">Pagado</th>
+                    <th class="text-end">Saldo</th>
+                    <th>Pago</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fila : ${filasReservas}">
+                    <td class="fw-semibold" th:text="${fila.reserva.codigo}">RES-0000000001</td>
+                    <td th:text="${fila.reserva.cliente != null ? fila.reserva.cliente.nombre : (fila.reserva.usuario != null ? fila.reserva.usuario.nombre : 'Sin titular')}">Cliente</td>
+                    <td th:text="${fila.reserva.pista.codigo}">P-01</td>
+                    <td th:text="${fila.reserva.fecha}">2026-11-24</td>
+                    <td th:text="${fila.reserva.horaInicio} + ' - ' + ${fila.reserva.horaFin}">15:00 - 16:00</td>
+                    <td><span class="badge-estado"
+                              th:classappend="${fila.reserva.estado.name() == 'CONFIRMADA' or fila.reserva.estado.name() == 'FINALIZADA' ? 'badge-disponible' : (fila.reserva.estado.name() == 'EN_CURSO' ? 'badge-mantenimiento' : 'badge-fuera')}"
+                              th:text="${fila.reserva.estado.etiqueta}">Confirmada</span></td>
+                    <td class="text-end" th:text="${'$' + #numbers.formatDecimal(fila.total, 1, 2)}">$0.00</td>
+                    <td class="text-end" th:text="${'$' + #numbers.formatDecimal(fila.pagado, 1, 2)}">$0.00</td>
+                    <td class="text-end fw-semibold" th:text="${'$' + #numbers.formatDecimal(fila.saldo, 1, 2)}">$0.00</td>
+                    <td><span class="badge-estado"
+                              th:classappend="${fila.estadoPago == 'Pagada' ? 'badge-disponible' : (fila.estadoPago == 'Abono parcial' ? 'badge-mantenimiento' : 'badge-fuera')}"
+                              th:text="${fila.estadoPago}">Pendiente</span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(filasReservas)}">
+                    <td colspan="10" class="empty-state">No hay reservas en el periodo seleccionado.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

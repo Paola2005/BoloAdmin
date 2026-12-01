@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Registrar pago', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> CAJA // NUEVO PAGO</span>
+            <h2 class="module-title">Registrar pago</h2>
+            <p class="module-subtitle">
+                Selecciona una reserva existente, registra el valor y el medio de pago.
+                La fecha se guarda automáticamente al confirmar.
+            </p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/pagos}"><i class="bi bi-arrow-left me-1"></i>Volver a pagos</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-8">
+            <div class="glass-panel table-card">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-kicker">DATOS DEL COBRO</span>
+                        <h2 class="panel-title">Información del pago</h2>
+                    </div>
+                    <span class="chip chip--cyan">SDD-13 / SDD-14</span>
+                </div>
+
+                <form th:action="@{/pagos}" th:object="${pagoForm}" method="post" novalidate class="p-3 p-md-4">
+
+                    <div th:if="${#fields.hasErrors('reservaId') or #fields.hasErrors('valor') or #fields.hasErrors('medioPago')}"
+                         class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Revisa los campos marcados antes de guardar el pago.
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="reservaId" class="form-label">Reserva <span class="text-danger">*</span></label>
+                            <select id="reservaId" class="form-select" th:field="*{reservaId}" required>
+                                <option value="">Selecciona una reserva registrada</option>
+                                <option th:each="reserva : ${reservas}"
+                                        th:value="${reserva.id}"
+                                        th:text="|${reserva.codigo} · ${reserva.cliente != null ? reserva.cliente.nombre : 'Sin titular'} · ${reserva.fecha} ${reserva.horaInicio}|">
+                                    RES-0000000001 · Cliente · 2026-11-24 10:00
+                                </option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('reservaId')}"
+                                 th:errors="*{reservaId}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="valor" class="form-label">Valor del pago <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="valor" class="form-control" th:field="*{valor}"
+                                       min="0.01" step="0.01" placeholder="0.00" required />
+                            </div>
+                            <div class="form-text">Debe ser mayor que cero y no puede superar el saldo pendiente.</div>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('valor')}"
+                                 th:errors="*{valor}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="medioPago" class="form-label">Medio de pago <span class="text-danger">*</span></label>
+                            <select id="medioPago" class="form-select" th:field="*{medioPago}" required>
+                                <option th:each="medio : ${mediosPago}"
+                                        th:value="${medio}"
+                                        th:text="${medio.etiqueta}">Efectivo</option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('medioPago')}"
+                                 th:errors="*{medioPago}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="alert alert-success mb-0" role="note">
+                                <i class="bi bi-clock-history me-2"></i>
+                                La fecha y hora del pago se registrarán automáticamente con la fecha actual.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a class="btn btn-ghost" th:href="@{/pagos}">Cancelar</a>
+                        <button type="submit" class="btn btn-neon">
+                            <i class="bi bi-save me-2"></i>Guardar pago
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-3" th:if="${reservaSeleccionada != null}">
+        <div class="col-12 col-xl-8">
+            <div class="glass-panel table-card">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-kicker">RESERVA SELECCIONADA</span>
+                        <h2 class="panel-title" th:text="${reservaSeleccionada.codigo}">RES-0000000001</h2>
+                    </div>
+                    <span class="chip chip--pink" th:text="${reservaSeleccionada.estado.etiqueta}">Confirmada</span>
+                </div>
+                <div class="p-3 p-md-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <span class="text-secondary small d-block">Total de la reserva</span>
+                            <strong th:text="${'$' + #numbers.formatDecimal(totalReservaSeleccionada, 1, 2)}">$0.00</strong>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <span class="text-secondary small d-block">Pagado</span>
+                            <strong th:text="${'$' + #numbers.formatDecimal(pagadoReservaSeleccionada, 1, 2)}">$0.00</strong>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <span class="text-secondary small d-block">Saldo pendiente</span>
+                            <strong class="text-gradient" th:text="${'$' + #numbers.formatDecimal(saldoReservaSeleccionada, 1, 2)}">$0.00</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

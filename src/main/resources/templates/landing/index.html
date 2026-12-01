@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#05030f">
+    <meta name="description" content="BoloAdmin · Experiencia de bowling neon. Consulta pistas, tarifas y reserva tu bloque horario.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>BoloAdmin · Vive la experiencia del bowling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/css/landing.css}" />
+    <link rel="stylesheet" th:href="@{/css/motion.css}" />
+</head>
+<body class="landing">
+
+<div class="landing-bg" aria-hidden="true">
+    <span class="landing-orb landing-orb--violet"></span>
+    <span class="landing-orb landing-orb--cyan"></span>
+    <span class="landing-orb landing-orb--pink"></span>
+    <span class="landing-grid"></span>
+</div>
+
+<!-- ============================== NAVEGACIÓN ============================== -->
+<header class="landing-nav">
+    <nav class="navbar navbar-expand-xl container-xxl" aria-label="Navegación principal">
+        <a class="navbar-brand landing-brand" th:href="@{/#inicio}">
+            <span class="landing-brand__mark"><i class="bi bi-pin-angle-fill"></i></span>
+            <span class="landing-brand__copy">
+                <span class="landing-brand__name">Bolo<span>Admin</span></span>
+                <span class="landing-brand__sub">NEON BOWLING</span>
+            </span>
+        </a>
+
+        <button class="navbar-toggler landing-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#landingNavbar"
+                aria-controls="landingNavbar" aria-expanded="false" aria-label="Abrir menú">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="landingNavbar">
+            <ul class="navbar-nav mx-auto landing-menu">
+                <li class="nav-item"><a class="nav-link" th:href="@{/#inicio}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/#nosotros}">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/#pistas}">Pistas</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/#tarifas}">Tarifas</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/#contacto}">Contacto</a></li>
+            </ul>
+            <div class="landing-nav__actions">
+                <a sec:authorize="!isAuthenticated()" class="landing-btn landing-btn--ghost" th:href="@{/login}">
+                    Iniciar sesión
+                </a>
+                <a sec:authorize="isAuthenticated()" class="landing-btn landing-btn--ghost" th:href="@{/dashboard}">
+                    Mi panel
+                </a>
+                <a class="landing-btn landing-btn--primary" sec:authorize="isAnonymous() or hasRole('CLIENTE')" th:href="@{/reservas}">
+                    <i class="bi bi-lightning-charge-fill me-1"></i>Reservar ahora
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <!-- ================================ HERO ================================ -->
+    <section class="hero" id="inicio">
+        <div class="hero__media" aria-hidden="true"></div>
+        <div class="hero__scan" aria-hidden="true"></div>
+
+        <div class="container-xxl hero__inner">
+            <div class="hero__content reveal is-visible">
+                <span class="hero__eyebrow"><span class="hero__pulse"></span> BOWLING · TECNOLOGÍA · EXPERIENCIA</span>
+                <h1 class="hero__title" aria-label="VIVE LA EXPERIENCIA DEL BOWLING">
+                    VIVE LA EXPERIENCIA<br>
+                    <span>DEL BOWLING</span>
+                </h1>
+                <p class="hero__subtitle">
+                    Disfruta, compite y comparte momentos inolvidables. Reserva tu pista y vive una experiencia diferente.
+                </p>
+                <div class="hero__actions">
+                    <a class="landing-btn landing-btn--primary landing-btn--lg" sec:authorize="isAnonymous() or hasRole('CLIENTE')" th:href="@{/reservas}">
+                        <i class="bi bi-calendar-check-fill me-2"></i>Reservar ahora
+                    </a>
+                    <a class="landing-btn landing-btn--outline landing-btn--lg" th:href="@{/#servicios}">
+                        Conocer nuestros servicios <i class="bi bi-arrow-down-right ms-2"></i>
+                    </a>
+                </div>
+                <div class="hero__chips">
+                    <span><i class="bi bi-broadcast-pin"></i> Disponibilidad en vivo</span>
+                    <span><i class="bi bi-lightning-charge-fill"></i> Reserva inmediata</span>
+                    <span><i class="bi bi-shield-check"></i> Acceso por rol</span>
+                </div>
+            </div>
+
+            <div class="hero__side" aria-hidden="true">
+                <div class="hero__side-card">
+                    <span class="hero__side-kicker">SISTEMA</span>
+                    <strong>ONLINE</strong>
+                    <span class="hero__side-line"></span>
+                    <span class="hero__side-meta">Pistas y tarifas desde MySQL</span>
+                </div>
+            </div>
+        </div>
+
+        <a class="hero__scroll" th:href="@{/#servicios}" aria-label="Desplazarse a servicios">
+            <span></span>
+        </a>
+    </section>
+
+    <!-- ============================== NOSOTROS ============================== -->
+    <section class="landing-section" id="nosotros">
+        <div class="container-xxl">
+            <div class="section-head reveal">
+                <span class="section-kicker"><i class="bi bi-stars"></i> SOBRE NOSOTROS</span>
+                <h2 class="section-title">Tu próxima partida <span>empieza aquí</span></h2>
+                <p class="section-lead">
+                    BoloAdmin reúne la operación de un centro de bolos moderno: pistas, tarifas y reservas
+                    en un solo lugar. Consulta la información real del establecimiento y asegura tu espacio
+                    antes de llegar.
+                </p>
+            </div>
+
+            <div class="row g-4 mt-2" id="servicios">
+                <div class="col-12 col-md-6 col-lg-3 reveal">
+                    <article class="glass-card service-card">
+                        <span class="service-card__icon service-card__icon--violet"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                        <h3>Pistas reales</h3>
+                        <p>Consulta el código, la capacidad y el estado de cada pista directamente desde la base de datos.</p>
+                    </article>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 reveal">
+                    <article class="glass-card service-card">
+                        <span class="service-card__icon service-card__icon--cyan"><i class="bi bi-clock-history"></i></span>
+                        <h3>Tarifas vigentes</h3>
+                        <p>La duración y el precio se leen desde el catálogo activo, sin datos copiados ni valores inventados.</p>
+                    </article>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 reveal">
+                    <article class="glass-card service-card">
+                        <span class="service-card__icon service-card__icon--pink"><i class="bi bi-calendar2-check-fill"></i></span>
+                        <h3>Reserva segura</h3>
+                        <p>Elige fecha y bloque horario. El sistema evita que dos reservas ocupen el mismo espacio.</p>
+                    </article>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 reveal">
+                    <article class="glass-card service-card">
+                        <span class="service-card__icon service-card__icon--blue"><i class="bi bi-phone-flip"></i></span>
+                        <h3>Hecho para ti</h3>
+                        <p>Una experiencia pensada para computadores, tablets y celulares, con acceso claro para cada rol.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================ PISTAS ============================== -->
+    <section class="landing-section landing-section--alt" id="pistas">
+        <div class="container-xxl">
+            <div class="section-head section-head--split reveal">
+                <div>
+                    <span class="section-kicker"><i class="bi bi-broadcast-pin"></i> NUESTRAS PISTAS</span>
+                    <h2 class="section-title">Elige tu <span>escenario</span></h2>
+                </div>
+                <p class="section-lead section-lead--compact">
+                    Solo mostramos las pistas marcadas como disponibles en el sistema.
+                    La información se actualiza cuando el equipo operativo la modifica.
+                </p>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-12 col-sm-6 col-lg-3 reveal" th:each="pista : ${pistas}">
+                    <article class="glass-card lane-card">
+                        <div class="lane-card__visual">
+                            <span class="lane-card__badge"><i class="bi bi-check2-circle"></i> Disponible</span>
+                            <span class="lane-card__glow"></span>
+                        </div>
+                        <div class="lane-card__body">
+                            <span class="lane-card__code" th:text="${pista.codigo}">P-01</span>
+                            <h3>Pista <span th:text="${pista.codigo}">P-01</span></h3>
+                            <p th:text="${pista.descripcion != null and !#strings.isEmpty(pista.descripcion)
+                                    ? pista.descripcion : 'Pista lista para una nueva partida.'}">
+                                Pista lista para una nueva partida.
+                            </p>
+                            <div class="lane-card__meta">
+                                <span><i class="bi bi-people-fill"></i> <span th:text="${pista.capacidad}">4</span> jugadores</span>
+                                <span th:text="${pista.estado.etiqueta}">Disponible</span>
+                            </div>
+                            <a class="lane-card__link" th:href="@{/reservas(pista=${pista.id})}">
+                                Consultar disponibilidad <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-12 reveal" th:if="${#lists.isEmpty(pistas)}">
+                    <div class="glass-card empty-landing">
+                        <i class="bi bi-exclamation-circle"></i>
+                        No hay pistas disponibles en este momento. Vuelve a consultar más tarde.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================ TARIFAS ============================= -->
+    <section class="landing-section" id="tarifas">
+        <div class="container-xxl">
+            <div class="section-head section-head--split reveal">
+                <div>
+                    <span class="section-kicker"><i class="bi bi-lightning-charge-fill"></i> NUESTRAS TARIFAS</span>
+                    <h2 class="section-title">Tiempo de juego, <span>sin sorpresas</span></h2>
+                </div>
+                <p class="section-lead section-lead--compact">
+                    Precios y duraciones tomados del catálogo activo. Si el administrador ajusta una tarifa,
+                    esta sección refleja el cambio automáticamente.
+                </p>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-12 col-md-6 col-lg-4 reveal" th:each="tarifa, estado : ${tarifas}">
+                    <article class="glass-card tariff-card"
+                             th:classappend="${estado.index == 1 ? 'tariff-card--featured' : ''}">
+                        <div class="tariff-card__head">
+                            <span class="tariff-card__tag" th:text="${tarifa.nombre}">60 minutos</span>
+                            <span class="tariff-card__duration" th:text="${tarifa.duracionMinutos} + ' MIN'">60 MIN</span>
+                        </div>
+                        <p class="tariff-card__description"
+                           th:text="'Sesión de ' + ${tarifa.duracionMinutos} + ' minutos en pista'">
+                            Sesión de 60 minutos en pista
+                        </p>
+                        <div class="tariff-card__price">
+                            <span th:text="${#numbers.formatDecimal(tarifa.precio, 1, 2)}">45.00</span>
+                            <small>PRECIO REGISTRADO</small>
+                        </div>
+                        <a class="landing-btn landing-btn--primary w-100" th:href="@{/reservas(tarifa=${tarifa.id})}">
+                            Reservar <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </article>
+                </div>
+                <div class="col-12 reveal" th:if="${#lists.isEmpty(tarifas)}">
+                    <div class="glass-card empty-landing">
+                        <i class="bi bi-exclamation-circle"></i>
+                        No hay tarifas activas registradas en este momento.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================= CÓMO RESERVAR ========================= -->
+    <section class="landing-section landing-section--alt" id="como-reservar">
+        <div class="container-xxl">
+            <div class="section-head reveal">
+                <span class="section-kicker"><i class="bi bi-1-circle-fill"></i> CÓMO RESERVAR</span>
+                <h2 class="section-title">Tres pasos y <span>listo para jugar</span></h2>
+                <p class="section-lead">Sin llamadas, sin esperas y sin duplicidades: tu bloque queda registrado en el sistema.</p>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-12 col-md-4 reveal">
+                    <article class="glass-card step-card">
+                        <span class="step-card__number">01</span>
+                        <span class="step-card__icon"><i class="bi bi-calendar3"></i></span>
+                        <h3>Selecciona fecha y horario</h3>
+                        <p>Elige uno de los bloques disponibles y revisa la duración según la tarifa seleccionada.</p>
+                    </article>
+                </div>
+                <div class="col-12 col-md-4 reveal">
+                    <article class="glass-card step-card">
+                        <span class="step-card__number">02</span>
+                        <span class="step-card__icon"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                        <h3>Elige una pista disponible</h3>
+                        <p>Consulta capacidad y estado. El sistema descarta automáticamente los bloques ya ocupados.</p>
+                    </article>
+                </div>
+                <div class="col-12 col-md-4 reveal">
+                    <article class="glass-card step-card">
+                        <span class="step-card__number">03</span>
+                        <span class="step-card__icon"><i class="bi bi-check2-square"></i></span>
+                        <h3>Confirma tu reserva</h3>
+                        <p>Ingresa como cliente, confirma y revisa tus reservas desde tu portal o en recepción.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cta-band reveal">
+                <div>
+                    <span class="cta-band__kicker">¿LISTO PARA LANZAR?</span>
+                    <h3>Asegura tu pista antes de llegar</h3>
+                </div>
+                <a class="landing-btn landing-btn--primary landing-btn--lg" sec:authorize="isAnonymous() or hasRole('CLIENTE')" th:href="@{/reservas}">
+                    Comenzar reserva <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================ GALERÍA ============================ -->
+    <section class="landing-section" id="galeria">
+        <div class="container-xxl">
+            <div class="section-head reveal">
+                <span class="section-kicker"><i class="bi bi-image-fill"></i> GALERÍA</span>
+                <h2 class="section-title">La energía se <span>siente en cada lanzamiento</span></h2>
+                <p class="section-lead">Un vistazo al ambiente, las pistas y los detalles que hacen de cada partida algo diferente.</p>
+            </div>
+
+            <div class="gallery-grid mt-4">
+                <figure class="gallery-card gallery-card--wide reveal">
+                    <img th:src="@{/images/hero-bowling.svg}" alt="Bolera moderna iluminada con luces neón" loading="lazy">
+                    <figcaption>Pistas principal</figcaption>
+                </figure>
+                <figure class="gallery-card reveal">
+                    <img th:src="@{/images/lane-neon.svg}" alt="Pista de bolos con iluminación cian y morada" loading="lazy">
+                    <figcaption>Línea de juego</figcaption>
+                </figure>
+                <figure class="gallery-card reveal">
+                    <img th:src="@{/images/pins-neon.svg}" alt="Bolos iluminados al final de la pista" loading="lazy">
+                    <figcaption>El momento exacto</figcaption>
+                </figure>
+                <figure class="gallery-card reveal">
+                    <img th:src="@{/images/ball-neon.svg}" alt="Bola de bolos con resplandor fucsia" loading="lazy">
+                    <figcaption>Precisión</figcaption>
+                </figure>
+                <figure class="gallery-card gallery-card--wide reveal">
+                    <img th:src="@{/images/lounge-neon.svg}" alt="Zona social con iluminación futurista" loading="lazy">
+                    <figcaption>Ambiente y compañía</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================ CONTACTO =========================== -->
+    <section class="landing-section landing-section--alt" id="contacto">
+        <div class="container-xxl">
+            <div class="section-head reveal">
+                <span class="section-kicker"><i class="bi bi-telephone-fill"></i> CONTACTO</span>
+                <h2 class="section-title">Estamos a un <span>clic de distancia</span></h2>
+                <p class="section-lead">
+                    Los datos de contacto se muestran solo cuando están configurados en el sistema.
+                </p>
+            </div>
+
+            <div class="row g-4 mt-2 align-items-stretch">
+                <div class="col-12 col-lg-7 reveal">
+                    <div class="glass-card contact-card">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <div class="contact-item">
+                                    <span class="contact-item__icon"><i class="bi bi-telephone-fill"></i></span>
+                                    <div>
+                                        <span class="contact-item__label">Teléfono</span>
+                                        <strong th:if="${!#strings.isEmpty(contacto.telefono)}" th:text="${contacto.telefono}">Por configurar</strong>
+                                        <strong th:if="${#strings.isEmpty(contacto.telefono)}" class="contact-item__pending">Por configurar</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <div class="contact-item">
+                                    <span class="contact-item__icon"><i class="bi bi-envelope-fill"></i></span>
+                                    <div>
+                                        <span class="contact-item__label">Correo</span>
+                                        <strong th:if="${!#strings.isEmpty(contacto.correo)}" th:text="${contacto.correo}">Por configurar</strong>
+                                        <strong th:if="${#strings.isEmpty(contacto.correo)}" class="contact-item__pending">Por configurar</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <div class="contact-item">
+                                    <span class="contact-item__icon"><i class="bi bi-geo-alt-fill"></i></span>
+                                    <div>
+                                        <span class="contact-item__label">Dirección</span>
+                                        <strong th:if="${!#strings.isEmpty(contacto.direccion)}" th:text="${contacto.direccion}">Por configurar</strong>
+                                        <strong th:if="${#strings.isEmpty(contacto.direccion)}" class="contact-item__pending">Por configurar</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <div class="contact-item">
+                                    <span class="contact-item__icon"><i class="bi bi-clock-fill"></i></span>
+                                    <div>
+                                        <span class="contact-item__label">Horarios de atención</span>
+                                        <strong th:if="${!#strings.isEmpty(contacto.horario)}" th:text="${contacto.horario}">Por configurar</strong>
+                                        <strong th:if="${#strings.isEmpty(contacto.horario)}" class="contact-item__pending">Por configurar</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-social">
+                            <a th:if="${!#strings.isEmpty(contacto.facebook)}" th:href="${contacto.facebook}" target="_blank" rel="noopener" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a th:if="${!#strings.isEmpty(contacto.instagram)}" th:href="${contacto.instagram}" target="_blank" rel="noopener" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a th:if="${!#strings.isEmpty(contacto.whatsapp)}" th:href="${contacto.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                            <span th:if="${#strings.isEmpty(contacto.facebook) and #strings.isEmpty(contacto.instagram) and #strings.isEmpty(contacto.whatsapp)}"
+                                  class="contact-social__pending">
+                                Redes sociales por configurar
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5 reveal">
+                    <div class="glass-card contact-cta">
+                        <span class="contact-cta__icon"><i class="bi bi-calendar2-check-fill"></i></span>
+                        <h3>¿Listo para reservar?</h3>
+                        <p>Ingresa como cliente o crea tu cuenta para elegir pista, tarifa y horario.</p>
+                        <a class="landing-btn landing-btn--primary w-100" sec:authorize="isAnonymous() or hasRole('CLIENTE')" th:href="@{/reservas}">
+                            Ir al módulo de reservas <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        <a class="landing-btn landing-btn--outline w-100" th:href="@{/registro}">
+                            Crear cuenta de cliente
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ================================ PIE ================================== -->
+<footer class="landing-footer">
+    <div class="container-xxl">
+        <div class="row gy-4">
+            <div class="col-12 col-lg-4">
+                <a class="landing-brand landing-brand--footer" th:href="@{/#inicio}">
+                    <span class="landing-brand__mark"><i class="bi bi-pin-angle-fill"></i></span>
+                    <span class="landing-brand__copy">
+                        <span class="landing-brand__name">Bolo<span>Admin</span></span>
+                        <span class="landing-brand__sub">NEON BOWLING</span>
+                    </span>
+                </a>
+                <p class="landing-footer__copy">
+                    Experiencia de bolos con información real, reservas claras y una operación moderna.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4>Navegación</h4>
+                <a th:href="@{/#inicio}">Inicio</a>
+                <a th:href="@{/#nosotros}">Nosotros</a>
+                <a th:href="@{/#pistas}">Pistas</a>
+                <a th:href="@{/#tarifas}">Tarifas</a>
+                <a th:href="@{/#contacto}">Contacto</a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h4>Accesos</h4>
+                <a th:href="@{/registro}">Registro de clientes</a>
+                <a th:href="@{/login}">Iniciar sesión</a>
+                <a sec:authorize="isAnonymous() or hasRole('CLIENTE')" th:href="@{/reservas}">Reservar</a>
+            </div>
+            <div class="col-12 col-lg-3">
+                <h4>Legal</h4>
+                <a th:href="@{/privacidad}">Política de privacidad</a>
+                <a th:href="@{/terminos}">Términos y condiciones</a>
+                <p class="landing-footer__copy landing-footer__copy--small">
+                    Datos de contacto configurables desde el sistema.
+                </p>
+            </div>
+        </div>
+        <div class="landing-footer__bottom">
+            <span>© <span data-current-year>2026</span> BoloAdmin. Todos los derechos reservados.</span>
+            <span>NEON CONTROL SYSTEM // PUBLIC SITE</span>
+        </div>
+    </div>
+</footer>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/landing.js}"></script>
+<script th:src="@{/js/motion.js}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="pnBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0" stop-color="#3b1a73"/><stop offset="0.5" stop-color="#12082c"/><stop offset="1" stop-color="#04030d"/>
+    </radialGradient>
+    <linearGradient id="pnPin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#d9faff"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <filter id="pnGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="700" fill="url(#pnBg)"/>
+  <g stroke="#22d3ee" stroke-width="2" opacity="0.22">
+    <path d="M0 140 H900"/><path d="M0 280 H900"/><path d="M0 420 H900"/><path d="M0 560 H900"/>
+    <path d="M150 0 V700"/><path d="M300 0 V700"/><path d="M450 0 V700"/><path d="M600 0 V700"/><path d="M750 0 V700"/>
+  </g>
+  <ellipse cx="450" cy="600" rx="300" ry="60" fill="#ff2bd6" opacity="0.12" filter="url(#pnGlow)"/>
+  <g filter="url(#pnGlow)" fill="url(#pnPin)" stroke="#22d3ee" stroke-width="3">
+    <path d="M450 120 C432 120 420 138 424 158 L438 240 C442 268 458 268 462 240 L476 158 C480 138 468 120 450 120 Z"/>
+    <path d="M365 210 C347 210 335 228 339 248 L353 330 C357 358 373 358 377 330 L391 248 C395 228 383 210 365 210 Z"/>
+    <path d="M535 210 C517 210 505 228 509 248 L523 330 C527 358 543 358 547 330 L561 248 C565 228 553 210 535 210 Z"/>
+    <path d="M280 300 C262 300 250 318 254 338 L268 420 C272 448 288 448 292 420 L306 338 C310 318 298 300 280 300 Z"/>
+    <path d="M450 300 C432 300 420 318 424 338 L438 420 C442 448 458 448 462 420 L476 338 C480 318 468 300 450 300 Z"/>
+    <path d="M620 300 C602 300 590 318 594 338 L608 420 C612 448 628 448 632 420 L646 338 C650 318 638 300 620 300 Z"/>
+  </g>
+  <g fill="#ff2bd6" opacity="0.85">
+    <rect x="436" y="184" width="28" height="12" rx="6"/>
+    <rect x="351" y="274" width="28" height="12" rx="6"/>
+    <rect x="521" y="274" width="28" height="12" rx="6"/>
+    <rect x="266" y="364" width="28" height="12" rx="6"/>
+    <rect x="436" y="364" width="28" height="12" rx="6"/>
+    <rect x="606" y="364" width="28" height="12" rx="6"/>
+  </g>
+</svg>

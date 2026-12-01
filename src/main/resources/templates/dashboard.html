@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layouts/main :: html(title=${rolVista}, content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <!-- ========================= ADMINISTRADOR GENERAL ========================= -->
+    <div sec:authorize="hasRole('ADMIN_GENERAL')">
+        <section class="dashboard-hero glass-panel reveal">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="pulse-dot"></span> NÚCLEO OPERATIVO // EN LÍNEA</span>
+                <h2 class="hero-title">Control total de tu <span class="text-gradient">operación</span></h2>
+                <p class="hero-subtitle">
+                    Telemetría completa de usuarios, pistas y tarifas. Administración integral del establecimiento.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-neon" th:href="@{/pistas/nueva}">
+                        <i class="bi bi-plus-lg me-1"></i>Nueva pista
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/tarifas/nueva}">
+                        <i class="bi bi-tags me-1"></i>Nueva tarifa
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/usuarios/nuevo}">
+                        <i class="bi bi-person-plus me-1"></i>Nuevo usuario
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/clientes}">
+                        <i class="bi bi-person-lines-fill me-1"></i>Clientes
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/recepcion/reservas/nueva}">
+                        <i class="bi bi-calendar-plus me-1"></i>Nueva reserva
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/turnos}">
+                        <i class="bi bi-stopwatch-fill me-1"></i>Turnos
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/pagos}">
+                        <i class="bi bi-cash-coin me-1"></i>Pagos
+                    </a>
+                    <a class="btn btn-ghost" th:href="@{/reportes/ingresos}">
+                        <i class="bi bi-graph-up-arrow me-1"></i>Reportes
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit">
+                    <div class="hero-orbit__core">
+                        <span class="hero-orbit__value"
+                              th:attr="data-counter=${pistasDisponibles}"
+                              th:text="${pistasDisponibles}">0</span>
+                        <span class="hero-orbit__label">PISTAS ONLINE</span>
+                        <span class="hero-orbit__total">de <span th:text="${totalPistas}">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 stat-grid">
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--violet">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-people-fill"></i></span><span class="stat-chip">USUARIOS</span></div>
+                    <div class="stat-label">Usuarios activos</div>
+                    <div class="stat-value" th:attr="data-counter=${usuariosActivos}" th:text="${usuariosActivos}">0</div>
+                    <div class="stat-meta">
+                        <span class="stat-meter"><span th:style="'--value:' + ${totalUsuarios > 0 ? (usuariosActivos * 100 / totalUsuarios) : 0} + '%'"></span></span>
+                        <span th:text="|${usuariosActivos} / ${totalUsuarios}|">0 / 0</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--cyan">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span><span class="stat-chip">INVENTARIO</span></div>
+                    <div class="stat-label">Pistas registradas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalPistas}" th:text="${totalPistas}">0</div>
+                    <div class="stat-meta"><span class="stat-meter"><span style="--value:100%"></span></span><span>Base operativa</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--blue">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-broadcast-pin"></i></span><span class="stat-chip">DISPONIBILIDAD</span></div>
+                    <div class="stat-label">Pistas disponibles</div>
+                    <div class="stat-value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</div>
+                    <div class="stat-meta">
+                        <span class="stat-meter"><span th:style="'--value:' + ${totalPistas > 0 ? (pistasDisponibles * 100 / totalPistas) : 0} + '%'"></span></span>
+                        <span th:text="${totalPistas > 0 ? (pistasDisponibles * 100 / totalPistas) : 0} + '% online'">0% online</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--pink">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-lightning-charge-fill"></i></span><span class="stat-chip">CATÁLOGO</span></div>
+                    <div class="stat-label">Tarifas activas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalTarifasActivas}" th:text="${totalTarifasActivas}">0</div>
+                    <div class="stat-meta"><span class="stat-meter"><span th:style="'--value:' + ${totalTarifasActivas > 0 ? 100 : 0} + '%'"></span></span><span>Listas para operar</span></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">CAJA // FINANZAS</span><h2 class="panel-title">Pagos y reportes</h2></div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-sm btn-ghost" th:href="@{/pagos}">Ver pagos <i class="bi bi-arrow-up-right ms-1"></i></a>
+                            <a class="btn btn-sm btn-neon" th:href="@{/pagos/nuevo}"><i class="bi bi-plus-lg me-1"></i>Registrar pago</a>
+                        </div>
+                    </div>
+                    <div class="p-3 p-md-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Pagos registrados</span>
+                                <strong class="fs-4" th:text="${totalPagos}">0</strong>
+                            </div>
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Total recaudado</span>
+                                <strong class="fs-4" th:text="${'$' + #numbers.formatDecimal(totalRecaudado, 1, 2)}">$0.00</strong>
+                            </div>
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Reservas pagadas</span>
+                                <strong class="fs-4" th:text="${reservasPagadas}">0</strong>
+                            </div>
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Reservas pendientes de pago</span>
+                                <strong class="fs-4" th:text="${reservasPendientesPago}">0</strong>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap mt-4">
+                            <a class="btn btn-outline-primary" th:href="@{/reportes/ingresos}"><i class="bi bi-graph-up-arrow me-1"></i>Ingresos por fecha</a>
+                            <a class="btn btn-outline-primary" th:href="@{/reportes/reservas}"><i class="bi bi-calendar2-week me-1"></i>Reporte de reservas</a>
+                            <a class="btn btn-outline-primary" th:href="@{/reportes/ocupacion}"><i class="bi bi-grid-3x3-gap me-1"></i>Ocupación de pistas</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-xl-5 reveal">
+                <div class="glass-panel chart-panel">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">TELEMETRÍA // PISTAS</span><h2 class="panel-title">Disponibilidad en vivo</h2></div>
+                        <span class="chip chip--cyan"><span class="pulse-dot"></span> LIVE</span>
+                    </div>
+                    <div class="donut-wrap">
+                        <div class="donut" th:style="'--pct:' + ${totalPistas > 0 ? (pistasDisponibles * 100 / totalPistas) : 0}">
+                            <div class="donut__center">
+                                <strong th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</strong>
+                                <span>DISPONIBLES</span>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div><span class="legend-dot legend-dot--cyan"></span> Disponibles <strong th:text="${pistasDisponibles}">0</strong></div>
+                            <div><span class="legend-dot legend-dot--pink"></span> No disponibles <strong th:text="${totalPistas - pistasDisponibles}">0</strong></div>
+                            <div><span class="legend-dot legend-dot--cyan"></span> Total <strong th:text="${totalPistas}">0</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-7 reveal">
+                <div class="glass-panel chart-panel">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">CAPACIDAD // PISTAS</span><h2 class="panel-title">Capacidad por pista</h2></div>
+                        <span class="chip chip--pink">MÁX. OPERATIVO</span>
+                    </div>
+                    <div class="capacity-list">
+                        <div class="capacity-row" th:each="pista : ${pistas}">
+                            <span class="capacity-code" th:text="${pista.codigo}">P-01</span>
+                            <div class="capacity-track"><span th:style="'--value:' + ${pista.capacidad * 20} + '%'"></span></div>
+                            <span class="capacity-value" th:text="${pista.capacidad} + 'p'">4p</span>
+                        </div>
+                        <div th:if="${#lists.isEmpty(pistas)}" class="empty-state">No hay pistas registradas.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-xl-7 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">INVENTARIO // PISTAS</span><h2 class="panel-title">Pistas registradas</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/pistas}">Ver todas <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead><tr><th>Código</th><th>Capacidad</th><th>Estado</th></tr></thead>
+                            <tbody>
+                            <tr th:each="pista : ${pistas}">
+                                <td class="fw-semibold" th:text="${pista.codigo}">P-01</td>
+                                <td th:text="${pista.capacidad} + ' personas'">4 personas</td>
+                                <td><span class="badge-estado"
+                                          th:classappend="${pista.estado.name() == 'DISPONIBLE' ? 'badge-disponible' : (pista.estado.name() == 'FUERA_DE_SERVICIO' ? 'badge-fuera' : 'badge-mantenimiento')}"
+                                          th:text="${pista.estado.etiqueta}">Disponible</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(pistas)}"><td colspan="3" class="empty-state">No hay pistas registradas.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-5 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">CATÁLOGO // TARIFAS</span><h2 class="panel-title">Tarifas activas</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/tarifas}">Ver todas <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <ul class="tariff-list">
+                        <li class="tariff-item" th:each="tarifa : ${tarifasActivas}">
+                            <span class="tariff-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                            <div class="tariff-info">
+                                <strong th:text="${tarifa.nombre}">60 minutos</strong>
+                                <span th:text="${tarifa.duracionMinutos} + ' MIN'">60 MIN</span>
+                            </div>
+                            <span class="price-tag" th:text="${'$' + #numbers.formatDecimal(tarifa.precio, 1, 2)}">$45.00</span>
+                        </li>
+                        <li class="empty-state" th:if="${#lists.isEmpty(tarifasActivas)}">No hay tarifas activas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== GERENTE ============================== -->
+    <div sec:authorize="hasRole('GERENTE')">
+        <section class="dashboard-hero glass-panel reveal">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="pulse-dot"></span> SUPERVISIÓN // SOLO LECTURA</span>
+                <h2 class="hero-title">Indicadores <span class="text-gradient">generales</span></h2>
+                <p class="hero-subtitle">Consulta agregada para análisis. Sin operaciones de modificación.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-neon" th:href="@{/reportes/ingresos}"><i class="bi bi-graph-up-arrow me-1"></i>Ingresos</a>
+                    <a class="btn btn-ghost" th:href="@{/reportes/reservas}"><i class="bi bi-calendar2-week me-1"></i>Reservas</a>
+                    <a class="btn btn-ghost" th:href="@{/reportes/ocupacion}"><i class="bi bi-grid-3x3-gap me-1"></i>Ocupación</a>
+                    <a class="btn btn-ghost" th:href="@{/mi-perfil}"><i class="bi bi-person-badge me-1"></i>Mi perfil</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit">
+                    <div class="hero-orbit__core">
+                        <span class="hero-orbit__value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</span>
+                        <span class="hero-orbit__label">PISTAS ONLINE</span>
+                        <span class="hero-orbit__total">de <span th:text="${totalPistas}">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 stat-grid">
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--violet">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-people-fill"></i></span><span class="stat-chip">USUARIOS</span></div>
+                    <div class="stat-label">Usuarios activos</div>
+                    <div class="stat-value" th:attr="data-counter=${usuariosActivos}" th:text="${usuariosActivos}">0</div>
+                    <div class="stat-meta"><span th:text="|${usuariosActivos} / ${totalUsuarios}|">0 / 0</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--cyan">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span><span class="stat-chip">OPERACIÓN</span></div>
+                    <div class="stat-label">Pistas registradas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalPistas}" th:text="${totalPistas}">0</div>
+                    <div class="stat-meta"><span>Indicador agregado</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--blue">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-broadcast-pin"></i></span><span class="stat-chip">OCUPACIÓN</span></div>
+                    <div class="stat-label">Pistas disponibles</div>
+                    <div class="stat-value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</div>
+                    <div class="stat-meta"><span th:text="${totalPistas > 0 ? (pistasDisponibles * 100 / totalPistas) : 0} + '% del total'">0% del total</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--pink">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-lightning-charge-fill"></i></span><span class="stat-chip">CATÁLOGO</span></div>
+                    <div class="stat-label">Tarifas activas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalTarifasActivas}" th:text="${totalTarifasActivas}">0</div>
+                    <div class="stat-meta"><span>Indicador agregado</span></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">FINANZAS // AGREGADOS</span><h2 class="panel-title">Resumen de recaudo y reservas</h2></div>
+                        <span class="chip chip--cyan">SOLO LECTURA</span>
+                    </div>
+                    <div class="p-3 p-md-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Pagos registrados</span>
+                                <strong class="fs-4" th:text="${totalPagos}">0</strong>
+                            </div>
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Total recaudado</span>
+                                <strong class="fs-4" th:text="${'$' + #numbers.formatDecimal(totalRecaudado, 1, 2)}">$0.00</strong>
+                            </div>
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Reservas pagadas</span>
+                                <strong class="fs-4" th:text="${reservasPagadas}">0</strong>
+                            </div>
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <span class="text-secondary small d-block">Reservas pendientes de pago</span>
+                                <strong class="fs-4" th:text="${reservasPendientesPago}">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-lg-4 reveal">
+                <div class="glass-panel table-card h-100">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">REPORTE // INGRESOS</span><h2 class="panel-title">Ingresos por fecha</h2></div>
+                    </div>
+                    <div class="p-3 p-md-4">
+                        <p class="module-subtitle">Consulta los pagos reales y el total recaudado en un rango de fechas.</p>
+                        <a class="btn btn-outline-primary w-100" th:href="@{/reportes/ingresos}">Abrir reporte <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4 reveal">
+                <div class="glass-panel table-card h-100">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">REPORTE // RESERVAS</span><h2 class="panel-title">Reservas y estados</h2></div>
+                    </div>
+                    <div class="p-3 p-md-4">
+                        <p class="module-subtitle">Revisa código, cliente, pista, horario, estado y saldo de cada reserva.</p>
+                        <a class="btn btn-outline-primary w-100" th:href="@{/reportes/reservas}">Abrir reporte <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4 reveal">
+                <div class="glass-panel table-card h-100">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">REPORTE // OCUPACIÓN</span><h2 class="panel-title">Comportamiento de pistas</h2></div>
+                    </div>
+                    <div class="p-3 p-md-4">
+                        <p class="module-subtitle">Pistas disponibles, ocupadas, fuera de servicio y reservas asociadas.</p>
+                        <a class="btn btn-outline-primary w-100" th:href="@{/reportes/ocupacion}">Abrir reporte <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================ RECEPCIONISTA ============================ -->
+    <div sec:authorize="hasRole('RECEPCIONISTA')">
+        <section class="dashboard-hero glass-panel reveal">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="pulse-dot"></span> RECEPCIÓN // EN LÍNEA</span>
+                <h2 class="hero-title">Panel de <span class="text-gradient">recepción</span></h2>
+                <p class="hero-subtitle">Consulta de pistas y tarifas activas para apoyar la gestión de clientes y reservas.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-neon" th:href="@{/recepcion/reservas/nueva}"><i class="bi bi-calendar-plus me-1"></i>Nueva reserva</a>
+                    <a class="btn btn-ghost" th:href="@{/clientes}"><i class="bi bi-person-lines-fill me-1"></i>Clientes</a>
+                    <a class="btn btn-ghost" th:href="@{/disponibilidad}"><i class="bi bi-calendar-range me-1"></i>Disponibilidad</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit">
+                    <div class="hero-orbit__core">
+                        <span class="hero-orbit__value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</span>
+                        <span class="hero-orbit__label">DISPONIBLES</span>
+                        <span class="hero-orbit__total">de <span th:text="${totalPistas}">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 stat-grid">
+            <div class="col-12 col-sm-6 col-xl-4 reveal">
+                <article class="stat-card stat-card--cyan">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span><span class="stat-chip">PISTAS</span></div>
+                    <div class="stat-label">Pistas registradas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalPistas}" th:text="${totalPistas}">0</div>
+                    <div class="stat-meta"><span>Base operativa</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4 reveal">
+                <article class="stat-card stat-card--blue">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-broadcast-pin"></i></span><span class="stat-chip">DISPONIBILIDAD</span></div>
+                    <div class="stat-label">Pistas disponibles</div>
+                    <div class="stat-value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</div>
+                    <div class="stat-meta"><span>Listas para reservar</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4 reveal">
+                <article class="stat-card stat-card--pink">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-lightning-charge-fill"></i></span><span class="stat-chip">TARIFAS</span></div>
+                    <div class="stat-label">Tarifas activas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalTarifasActivas}" th:text="${totalTarifasActivas}">0</div>
+                    <div class="stat-meta"><span>Catálogo vigente</span></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-xl-7 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">DISPONIBILIDAD // PISTAS</span><h2 class="panel-title">Estado de pistas</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/pistas}">Ver detalle <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead><tr><th>Código</th><th>Capacidad</th><th>Estado</th></tr></thead>
+                            <tbody>
+                            <tr th:each="pista : ${pistas}">
+                                <td class="fw-semibold" th:text="${pista.codigo}">P-01</td>
+                                <td th:text="${pista.capacidad} + ' personas'">4 personas</td>
+                                <td><span class="badge-estado"
+                                          th:classappend="${pista.estado.name() == 'DISPONIBLE' ? 'badge-disponible' : (pista.estado.name() == 'FUERA_DE_SERVICIO' ? 'badge-fuera' : 'badge-mantenimiento')}"
+                                          th:text="${pista.estado.etiqueta}">Disponible</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(pistas)}"><td colspan="3" class="empty-state">No hay pistas registradas.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-5 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">CATÁLOGO // TARIFAS</span><h2 class="panel-title">Tarifas activas</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/tarifas}">Ver catálogo <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <ul class="tariff-list">
+                        <li class="tariff-item" th:each="tarifa : ${tarifasActivas}">
+                            <span class="tariff-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                            <div class="tariff-info">
+                                <strong th:text="${tarifa.nombre}">60 minutos</strong>
+                                <span th:text="${tarifa.duracionMinutos} + ' MIN'">60 MIN</span>
+                            </div>
+                            <span class="price-tag" th:text="${'$' + #numbers.formatDecimal(tarifa.precio, 1, 2)}">$45.00</span>
+                        </li>
+                        <li class="empty-state" th:if="${#lists.isEmpty(tarifasActivas)}">No hay tarifas activas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================ CAJERO ================================ -->
+    <div sec:authorize="hasRole('CAJERO')">
+        <section class="dashboard-hero glass-panel reveal">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="pulse-dot"></span> CAJA // SOLO LECTURA DE TARIFAS</span>
+                <h2 class="hero-title">Panel de <span class="text-gradient">caja</span></h2>
+                <p class="hero-subtitle">Consulta de valores vigentes para verificación de cobros.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-neon" th:href="@{/pagos/nuevo}"><i class="bi bi-plus-lg me-1"></i>Registrar pago</a>
+                    <a class="btn btn-ghost" th:href="@{/pagos}"><i class="bi bi-cash-coin me-1"></i>Ver pagos</a>
+                    <a class="btn btn-ghost" th:href="@{/tarifas}"><i class="bi bi-tags me-1"></i>Ver tarifas activas</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit">
+                    <div class="hero-orbit__core">
+                        <span class="hero-orbit__value" th:attr="data-counter=${totalTarifasActivas}" th:text="${totalTarifasActivas}">0</span>
+                        <span class="hero-orbit__label">TARIFAS</span>
+                        <span class="hero-orbit__total">ACTIVAS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 stat-grid">
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--pink">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-lightning-charge-fill"></i></span><span class="stat-chip">CATÁLOGO</span></div>
+                    <div class="stat-label">Tarifas activas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalTarifasActivas}" th:text="${totalTarifasActivas}">0</div>
+                    <div class="stat-meta"><span>Valores para cobro</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--cyan">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-receipt"></i></span><span class="stat-chip">CAJA</span></div>
+                    <div class="stat-label">Pagos registrados</div>
+                    <div class="stat-value" th:attr="data-counter=${totalPagos}" th:text="${totalPagos}">0</div>
+                    <div class="stat-meta"><span>Movimientos en base de datos</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--violet">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-cash-coin"></i></span><span class="stat-chip">RECAUDO</span></div>
+                    <div class="stat-label">Total recaudado</div>
+                    <div class="stat-value" th:text="${'$' + #numbers.formatDecimal(totalRecaudado, 1, 2)}">$0.00</div>
+                    <div class="stat-meta"><span>Pagos reales</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3 reveal">
+                <article class="stat-card stat-card--blue">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-exclamation-diamond"></i></span><span class="stat-chip">PENDIENTES</span></div>
+                    <div class="stat-label">Reservas por cobrar</div>
+                    <div class="stat-value" th:attr="data-counter=${reservasPendientesPago}" th:text="${reservasPendientesPago}">0</div>
+                    <div class="stat-meta"><span>Con saldo pendiente</span></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-xl-7 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">TARIFAS // VIGENTES</span><h2 class="panel-title">Valores de referencia</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/tarifas}">Ver catálogo <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <ul class="tariff-list">
+                        <li class="tariff-item" th:each="tarifa : ${tarifasActivas}">
+                            <span class="tariff-icon"><i class="bi bi-cash-coin"></i></span>
+                            <div class="tariff-info">
+                                <strong th:text="${tarifa.nombre}">60 minutos</strong>
+                                <span th:text="${tarifa.duracionMinutos} + ' MIN'">60 MIN</span>
+                            </div>
+                            <span class="price-tag" th:text="${'$' + #numbers.formatDecimal(tarifa.precio, 1, 2)}">$45.00</span>
+                        </li>
+                        <li class="empty-state" th:if="${#lists.isEmpty(tarifasActivas)}">No hay tarifas activas.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 col-xl-5 reveal">
+                <div class="glass-panel table-card h-100">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">CAJA // PAGOS</span><h2 class="panel-title">Registrar y consultar cobros</h2></div>
+                        <span class="chip chip--cyan">ABONOS</span>
+                    </div>
+                    <div class="p-3 p-md-4">
+                        <p class="module-subtitle">
+                            Registra pagos totales o abonos parciales sobre reservas existentes. El saldo pendiente
+                            se calcula con los pagos realmente guardados.
+                        </p>
+                        <div class="d-flex flex-column gap-2">
+                            <a class="btn btn-neon w-100" th:href="@{/pagos/nuevo}"><i class="bi bi-plus-lg me-1"></i>Registrar pago</a>
+                            <a class="btn btn-outline-primary w-100" th:href="@{/pagos}"><i class="bi bi-receipt me-1"></i>Consultar pagos</a>
+                        </div>
+                        <p class="module-subtitle mt-3 mb-0">
+                            Como cajero no puedes modificar tarifas ni reservas; solo registras y consultas pagos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COORDINADOR / TÉCNICO ==================== -->
+    <div sec:authorize="hasAnyRole('COORDINADOR_PISTAS','TECNICO_MANTENIMIENTO')">
+        <section class="dashboard-hero glass-panel reveal">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="pulse-dot"></span> OPERACIÓN // PISTAS</span>
+                <h2 class="hero-title" th:text="${rolVista}">Panel de pistas</h2>
+                <p class="hero-subtitle">Estado operativo y disponibilidad de las pistas en tiempo real.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-neon" th:href="@{/pistas}"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Ver pistas</a>
+                    <a class="btn btn-ghost" sec:authorize="hasRole('COORDINADOR_PISTAS')" th:href="@{/turnos}"><i class="bi bi-stopwatch-fill me-1"></i>Turnos de juego</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit">
+                    <div class="hero-orbit__core">
+                        <span class="hero-orbit__value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</span>
+                        <span class="hero-orbit__label">DISPONIBLES</span>
+                        <span class="hero-orbit__total">de <span th:text="${totalPistas}">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 stat-grid">
+            <div class="col-12 col-sm-6 col-xl-6 reveal">
+                <article class="stat-card stat-card--cyan">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span><span class="stat-chip">INVENTARIO</span></div>
+                    <div class="stat-label">Pistas registradas</div>
+                    <div class="stat-value" th:attr="data-counter=${totalPistas}" th:text="${totalPistas}">0</div>
+                    <div class="stat-meta"><span>Base operativa</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-6 reveal">
+                <article class="stat-card stat-card--blue">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-broadcast-pin"></i></span><span class="stat-chip">ESTADO</span></div>
+                    <div class="stat-label">Pistas disponibles</div>
+                    <div class="stat-value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</div>
+                    <div class="stat-meta"><span th:text="${totalPistas > 0 ? (pistasDisponibles * 100 / totalPistas) : 0} + '% del total'">0% del total</span></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">ESTADO // PISTAS</span><h2 class="panel-title">Detalle operativo</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/pistas}">Abrir módulo <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead><tr><th>Código</th><th>Capacidad</th><th>Estado</th><th>Descripción</th></tr></thead>
+                            <tbody>
+                            <tr th:each="pista : ${pistas}">
+                                <td class="fw-semibold" th:text="${pista.codigo}">P-01</td>
+                                <td th:text="${pista.capacidad} + ' personas'">4 personas</td>
+                                <td><span class="badge-estado"
+                                          th:classappend="${pista.estado.name() == 'DISPONIBLE' ? 'badge-disponible' : (pista.estado.name() == 'FUERA_DE_SERVICIO' ? 'badge-fuera' : 'badge-mantenimiento')}"
+                                          th:text="${pista.estado.etiqueta}">Disponible</span></td>
+                                <td class="text-secondary small" th:text="${pista.descripcion} ?: '—'">—</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(pistas)}"><td colspan="4" class="empty-state">No hay pistas registradas.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="module-subtitle mt-3 mb-0" sec:authorize="hasRole('TECNICO_MANTENIMIENTO')">
+                        Como técnico solo puedes marcar pistas en <strong>MANTENIMIENTO</strong>. Para devolverlas a
+                        <strong>DISPONIBLE</strong> se requiere autorización del administrador general.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================== CLIENTE =============================== -->
+    <div sec:authorize="hasRole('CLIENTE')">
+        <section class="dashboard-hero glass-panel reveal">
+            <div class="hero-copy">
+                <span class="eyebrow eyebrow--pink"><span class="pulse-dot"></span> ACCESO CLIENTE // EN LÍNEA</span>
+                <h2 class="hero-title">Portal de <span class="text-gradient">clientes</span></h2>
+                <p class="hero-subtitle" th:text="|Hola, ${usuarioAutenticado}. Consulta tu perfil, la disponibilidad y las tarifas vigentes.|">
+                    Hola. Consulta tu perfil, la disponibilidad y las tarifas vigentes.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-neon" th:href="@{/reservas}"><i class="bi bi-calendar-check me-1"></i>Reservar pista</a>
+                    <a class="btn btn-ghost" th:href="@{/pistas}"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Disponibilidad</a>
+                    <a class="btn btn-ghost" th:href="@{/tarifas}"><i class="bi bi-tags me-1"></i>Tarifas</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orbit">
+                    <div class="hero-orbit__core">
+                        <span class="hero-orbit__value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</span>
+                        <span class="hero-orbit__label">PISTAS LIBRES</span>
+                        <span class="hero-orbit__total">HOY</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 stat-grid">
+            <div class="col-12 col-sm-6 col-xl-6 reveal">
+                <article class="stat-card stat-card--cyan">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span><span class="stat-chip">DISPONIBILIDAD</span></div>
+                    <div class="stat-label">Pistas disponibles</div>
+                    <div class="stat-value" th:attr="data-counter=${pistasDisponibles}" th:text="${pistasDisponibles}">0</div>
+                    <div class="stat-meta"><span>Solo lectura</span></div>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-6 reveal">
+                <article class="stat-card stat-card--pink">
+                    <div class="stat-card__top"><span class="stat-icon"><i class="bi bi-lightning-charge-fill"></i></span><span class="stat-chip">TARIFAS</span></div>
+                    <div class="stat-label">Tarifas vigentes</div>
+                    <div class="stat-value" th:attr="data-counter=${totalTarifasActivas}" th:text="${totalTarifasActivas}">0</div>
+                    <div class="stat-meta"><span>Catálogo activo</span></div>
+                </article>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-xl-7 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">DISPONIBILIDAD // CLIENTE</span><h2 class="panel-title">Pistas libres</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/pistas}">Ver todas <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead><tr><th>Código</th><th>Capacidad</th><th>Estado</th></tr></thead>
+                            <tbody>
+                            <tr th:each="pista : ${pistas}">
+                                <td class="fw-semibold" th:text="${pista.codigo}">P-01</td>
+                                <td th:text="${pista.capacidad} + ' personas'">4 personas</td>
+                                <td><span class="badge-estado badge-disponible" th:text="${pista.estado.etiqueta}">Disponible</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(pistas)}"><td colspan="3" class="empty-state">No hay pistas disponibles en este momento.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-5 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">TARIFAS // CLIENTE</span><h2 class="panel-title">Tarifas disponibles</h2></div>
+                        <a class="btn btn-sm btn-ghost" th:href="@{/tarifas}">Ver catálogo <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <ul class="tariff-list">
+                        <li class="tariff-item" th:each="tarifa : ${tarifasActivas}">
+                            <span class="tariff-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                            <div class="tariff-info">
+                                <strong th:text="${tarifa.nombre}">60 minutos</strong>
+                                <span th:text="${tarifa.duracionMinutos} + ' MIN'">60 MIN</span>
+                            </div>
+                            <span class="price-tag" th:text="${'$' + #numbers.formatDecimal(tarifa.precio, 1, 2)}">$45.00</span>
+                        </li>
+                        <li class="empty-state" th:if="${#lists.isEmpty(tarifasActivas)}">No hay tarifas activas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 reveal">
+                <div class="glass-panel table-card">
+                    <div class="panel-head">
+                        <div><span class="panel-kicker">PORTAL CLIENTE // RESERVAS</span><h2 class="panel-title">Tus reservas</h2></div>
+                        <a class="btn btn-sm btn-neon" th:href="@{/reservas}">Gestionar <i class="bi bi-arrow-up-right ms-1"></i></a>
+                    </div>
+                    <p class="module-subtitle mb-0">
+                        Consulta tus reservas activas, cancela las que ya no necesites y verifica la disponibilidad
+                        real de cada pista antes de confirmar un nuevo bloque horario.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

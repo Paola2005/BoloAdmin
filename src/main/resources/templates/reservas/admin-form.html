@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Reservas', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> RECEPCIÓN // ADMINISTRACIÓN DE RESERVAS</span>
+            <h2 class="module-title" th:text="${esEdicion ? 'Modificar reserva' : 'Nueva reserva'}">Nueva reserva</h2>
+            <p class="module-subtitle">La disponibilidad y los cruces de horario se validan contra la base de datos antes de guardar.</p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/recepcion/reservas}"><i class="bi bi-arrow-left me-1"></i>Volver al listado</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+            <div class="glass-panel table-card">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-kicker">DATOS DE LA RESERVA</span>
+                        <h2 class="panel-title">Cliente, pista, tarifa y franja horaria</h2>
+                    </div>
+                    <span class="chip chip--cyan">SDD-06 / SDD-07 / SDD-09</span>
+                </div>
+
+                <form th:action="${actionUrl}" th:object="${reservaAdminForm}" method="post" novalidate class="p-3 p-md-4">
+                    <div th:if="${#fields.hasErrors('clienteId') or #fields.hasErrors('pistaId') or #fields.hasErrors('tarifaId')
+                                 or #fields.hasErrors('fecha') or #fields.hasErrors('horaInicio')
+                                 or #fields.hasErrors('horaFin') or #fields.hasErrors('jugadores')}"
+                         class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        No se pudo guardar. Revisa los campos marcados.
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-lg-6">
+                            <label for="clienteId" class="form-label">Cliente <span class="text-danger">*</span></label>
+                            <select id="clienteId" class="form-select" th:field="*{clienteId}" required>
+                                <option value="">Selecciona un cliente</option>
+                                <option th:each="cliente : ${clientes}"
+                                        th:value="${cliente.id}"
+                                        th:text="${cliente.nombre} + ' · ' + ${cliente.telefono}">Cliente</option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('clienteId')}"
+                                 th:errors="*{clienteId}"></div>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <label for="pistaId" class="form-label">Pista <span class="text-danger">*</span></label>
+                            <select id="pistaId" class="form-select" th:field="*{pistaId}" required>
+                                <option value="">Selecciona una pista</option>
+                                <option th:each="pista : ${pistas}"
+                                        th:value="${pista.id}"
+                                        th:text="${pista.codigo} + ' · ' + ${pista.estado.etiqueta} + ' · ' + ${pista.capacidad} + ' jugadores'">P-01</option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('pistaId')}"
+                                 th:errors="*{pistaId}"></div>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <label for="tarifaId" class="form-label">Tarifa <span class="text-danger">*</span></label>
+                            <select id="tarifaId" class="form-select" th:field="*{tarifaId}" required>
+                                <option value="">Selecciona una tarifa</option>
+                                <option th:each="tarifa : ${tarifas}"
+                                        th:value="${tarifa.id}"
+                                        th:attr="data-duracion=${tarifa.duracionMinutos}"
+                                        th:text="${tarifa.nombre} + ' · ' + ${tarifa.duracionMinutos} + ' min'">60 minutos</option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('tarifaId')}"
+                                 th:errors="*{tarifaId}"></div>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <label for="jugadores" class="form-label">Cantidad de jugadores <span class="text-danger">*</span></label>
+                            <input type="number" id="jugadores" class="form-control" th:field="*{jugadores}"
+                                   min="1" required />
+                            <div class="form-text">No puede superar la capacidad de la pista seleccionada.</div>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('jugadores')}"
+                                 th:errors="*{jugadores}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="fecha" class="form-label">Fecha <span class="text-danger">*</span></label>
+                            <input type="date" id="fecha" class="form-control" th:field="*{fecha}" required />
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('fecha')}"
+                                 th:errors="*{fecha}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label for="horaInicio" class="form-label">Hora de inicio <span class="text-danger">*</span></label>
+                            <input type="time" id="horaInicio" class="form-control" th:field="*{horaInicio}" required />
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('horaInicio')}"
+                                 th:errors="*{horaInicio}"></div>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label for="horaFin" class="form-label">Hora de fin <span class="text-danger">*</span></label>
+                            <input type="time" id="horaFin" class="form-control" th:field="*{horaFin}" required />
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('horaFin')}"
+                                 th:errors="*{horaFin}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="alert alert-info mb-0" role="alert">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                Se permiten reservas consecutivas (15:00–16:00 y 16:00–17:00), pero no solapes
+                                (15:00–16:00 y 15:30–16:30). Las pistas en mantenimiento o fuera de servicio se rechazan.
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex flex-column flex-sm-row gap-2 pt-2">
+                            <button type="submit" class="btn btn-neon">
+                                <i class="bi bi-save me-2"></i>
+                                <span th:text="${esEdicion ? 'Guardar cambios' : 'Confirmar reserva'}">Confirmar reserva</span>
+                            </button>
+                            <a class="btn btn-ghost" th:href="@{/recepcion/reservas}">Cancelar</a>
+                            <a class="btn btn-outline-primary" th:href="@{/disponibilidad}">
+                                <i class="bi bi-calendar-range me-1"></i>Consultar disponibilidad
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const tarifa = document.getElementById('tarifaId');
+            const inicio = document.getElementById('horaInicio');
+            const fin = document.getElementById('horaFin');
+            if (!tarifa || !inicio || !fin) return;
+
+            let finEditadoManualmente = Boolean(fin.value);
+            fin.addEventListener('input', function () { finEditadoManualmente = true; });
+
+            function actualizarFin() {
+                if (finEditadoManualmente) return;
+                const opcion = tarifa.options[tarifa.selectedIndex];
+                const minutos = opcion ? Number(opcion.getAttribute('data-duracion')) : 0;
+                if (!minutos || !inicio.value) return;
+                const fecha = new Date('1970-01-01T' + inicio.value + ':00');
+                if (Number.isNaN(fecha.getTime())) return;
+                fecha.setMinutes(fecha.getMinutes() + minutos);
+                const hh = String(fecha.getHours()).padStart(2, '0');
+                const mm = String(fecha.getMinutes()).padStart(2, '0');
+                fin.value = hh + ':' + mm;
+            }
+
+            tarifa.addEventListener('change', actualizarFin);
+            inicio.addEventListener('change', function () {
+                finEditadoManualmente = false;
+                actualizarFin();
+            });
+        })();
+    </script>
+
+</div>
+</body>
+</html>

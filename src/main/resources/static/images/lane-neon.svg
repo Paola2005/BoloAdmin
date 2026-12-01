@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="lnBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060314"/><stop offset="0.55" stop-color="#1a0b3a"/><stop offset="1" stop-color="#04121f"/>
+    </linearGradient>
+    <linearGradient id="lnLane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1259"/><stop offset="1" stop-color="#080920"/>
+    </linearGradient>
+    <linearGradient id="lnRail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#ff2bd6"/>
+    </linearGradient>
+    <filter id="lnGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="700" fill="url(#lnBg)"/>
+  <path d="M310 0 L590 0 L900 700 L0 700 Z" fill="url(#lnLane)"/>
+  <g fill="none" stroke="url(#lnRail)" stroke-width="4" filter="url(#lnGlow)">
+    <path d="M310 0 L0 700"/><path d="M590 0 L900 700"/>
+  </g>
+  <g fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.55">
+    <path d="M365 0 L225 700"/><path d="M420 0 L450 700"/><path d="M475 0 L675 700"/>
+    <path d="M100 610 H800"/><path d="M180 470 H720"/><path d="M250 340 H650"/>
+  </g>
+  <circle cx="620" cy="520" r="66" fill="#ff2bd6" opacity="0.28" filter="url(#lnGlow)"/>
+  <circle cx="620" cy="520" r="48" fill="#7c3aed" opacity="0.75"/>
+  <circle cx="600" cy="498" r="12" fill="#ffb3ef" opacity="0.9"/>
+</svg>

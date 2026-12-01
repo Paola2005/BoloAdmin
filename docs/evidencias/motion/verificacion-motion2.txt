@@ -1,0 +1,12 @@
+﻿PASS | Barrido de entrada
+PASS | Barrido se retira solo | 0
+PASS | Recorte animado de títulos | motion-title, motion-clip
+PASS | Ripple al pulsar | 1
+PASS | Paralaje de galería | 0px -0.9px
+PASS | Etiqueta reacciona al foco | rgb(34, 211, 238)
+PASS | Barras de indicador animadas | motion-meter
+PASS | Inclinación 3D de tarjeta
+PASS | Filas de tabla con animación configurada
+PASS | Sin errores de consola JS
+RESUMEN | PASS=10 | FAIL=0
+RESUMEN-REDUCED | PASS=3/3 | wipe=0 aura=0 opacity=1

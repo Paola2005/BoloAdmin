@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: html(title='Disponibilidad de pistas', content=~{::content})}"
+      lang="es">
+<body>
+<div th:fragment="content">
+
+    <div class="module-header">
+        <div>
+            <span class="eyebrow"><span class="pulse-dot"></span> CONSULTA // DISPONIBILIDAD</span>
+            <h2 class="module-title">Pistas disponibles</h2>
+            <p class="module-subtitle">Consulta solo lectura de las pistas libres en este momento.</p>
+        </div>
+        <div class="module-counter" aria-label="Pistas disponibles">
+            <span class="module-counter__value" th:text="${#lists.size(pistas)}">0</span>
+            <span class="module-counter__label">LIBRES</span>
+        </div>
+    </div>
+
+    <div class="glass-panel table-card">
+        <div class="card-header">
+            <form th:action="@{/pistas}" method="get" class="filter-form w-100">
+                <input type="search" name="q" class="form-control"
+                       placeholder="Buscar por código"
+                       th:value="${q}" aria-label="Buscar pistas disponibles" />
+                <button type="submit" class="btn btn-outline-primary">
+                    <i class="bi bi-search"></i><span class="d-none d-sm-inline"> Buscar</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Capacidad</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pista : ${pistas}">
+                    <td class="fw-semibold" th:text="${pista.codigo}">P-01</td>
+                    <td th:text="${pista.capacidad} + ' personas'">4 personas</td>
+                    <td>
+                        <span class="badge-estado badge-disponible" th:text="${pista.estado.etiqueta}">Disponible</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pistas)}">
+                    <td colspan="3" class="empty-state">No hay pistas disponibles con ese filtro.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-panel mt-3 p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+        <p class="module-subtitle mb-0">
+            La disponibilidad es en vivo. Para apartar una pista, selecciona fecha y horario en el módulo de reservas.
+        </p>
+        <a class="btn btn-neon" th:href="@{/reservas}">
+            <i class="bi bi-calendar-check me-1"></i>Reservar pista
+        </a>
+    </div>
+
+</div>
+</body>
+</html>

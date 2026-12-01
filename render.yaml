@@ -1,0 +1,54 @@
+# BoloAdmin — Blueprint de Render.com
+# MySQL se ejecuta como servicio privado con disco persistente.
+# La aplicacion NO precarga datos: crea el esquema con db/schema.sql y
+# los usuarios/catalogos deben crearse manualmente en la base real.
+
+services:
+  # ---------------------------------------------------------------------
+  # MySQL 8 en red privada (Render no ofrece MySQL administrado).
+  # ---------------------------------------------------------------------
+  - type: pserv
+    name: boloadmin-mysql
+    runtime: image
+    image:
+      url: docker.io/library/mysql:8.0
+    region: oregon
+    plan: 1c-2g
+    autoDeployTrigger: off
+    disk:
+      name: boloadmin-mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MYSQL_DATABASE
+        value: boloadmin
+      - key: MYSQL_USER
+        value: boloadmin
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+
+  # ---------------------------------------------------------------------
+  # Aplicacion Spring Boot (Docker, porque Render no tiene runtime Java).
+  # ---------------------------------------------------------------------
+  - type: web
+    name: boloadmin
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: oregon
+    plan: starter
+    healthCheckPath: /login
+    autoDeployTrigger: commit
+    envVars:
+      - key: BOLOADMIN_PROFILE
+        value: render
+      - key: BOLOADMIN_DB_URL
+        value: jdbc:mysql://boloadmin-mysql:3306/boloadmin?useUnicode=true&characterEncoding=UTF-8&serverTimezone=America/Bogota&allowPublicKeyRetrieval=true&useSSL=false&connectTimeout=10000
+      - key: BOLOADMIN_DB_USER
+        value: boloadmin
+      - key: BOLOADMIN_DB_PASSWORD
+        fromService:
+          name: boloadmin-mysql
+          type: pserv
+          envVarKey: MYSQL_PASSWORD

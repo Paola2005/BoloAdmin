@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#03040d">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Iniciar sesión · BoloAdmin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/css/boloadmin.css}" />
+    <link rel="stylesheet" th:href="@{/css/motion.css}" />
+</head>
+<body class="login-page">
+<div class="cyber-bg" aria-hidden="true">
+    <span class="cyber-orb cyber-orb--violet"></span>
+    <span class="cyber-orb cyber-orb--cyan"></span>
+    <span class="cyber-orb cyber-orb--pink"></span>
+    <span class="cyber-grid"></span>
+    <span class="cyber-scanline"></span>
+</div>
+
+<div class="login-shell">
+    <div class="login-grid">
+        <section class="login-hero">
+            <div class="login-logo">
+                <span class="brand-mark"><i class="bi bi-pin-angle-fill"></i></span>
+                <span class="brand-copy">
+                    <span class="brand-name">Bolo<span>Admin</span></span>
+                    <span class="brand-sub">NEON CONTROL SYSTEM</span>
+                </span>
+            </div>
+
+            <span class="eyebrow"><span class="pulse-dot"></span> SYSTEM ACCESS // SECURE CHANNEL</span>
+            <h1 class="login-title">Bolo<span>Admin</span></h1>
+            <p class="login-subtitle">
+                Plataforma de administración de nueva generación para establecimientos de bolos.
+                Control operativo, disponibilidad y catálogo en una sola consola.
+            </p>
+
+            <div class="login-metrics">
+                <div class="login-metric">
+                    <strong>7 ROLES</strong>
+                    <span>CONTROL DE ACCESO</span>
+                </div>
+                <div class="login-metric">
+                    <strong>MYSQL 8</strong>
+                    <span>PERSISTENCIA</span>
+                </div>
+                <div class="login-metric">
+                    <strong>SPRING</strong>
+                    <span>MVC CORE</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-card glass-panel">
+            <div class="login-card__head">
+                <span class="login-icon"><i class="bi bi-shield-lock-fill"></i></span>
+                <div>
+                    <h2>Acceso al sistema</h2>
+                    <p>Autenticación requerida</p>
+                </div>
+            </div>
+
+            <div th:if="${loginError}" class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Correo o contraseña incorrectos, o la cuenta está inactiva.
+            </div>
+            <div th:if="${logoutOk}" class="alert alert-success" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Cerraste sesión correctamente.
+            </div>
+            <div th:if="${registroOk}" class="alert alert-success" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Tu cuenta de cliente fue creada. Ingresa para reservar tu pista.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" id="correo" name="username" class="form-control"
+                               placeholder="admin@boloadmin.test" required autofocus />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="clave" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" id="clave" name="password" class="form-control"
+                               placeholder="••••••••" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Entrar al sistema
+                </button>
+            </form>
+
+            <div class="registro-link">
+                <span>¿Aún no tienes cuenta?</span>
+                <a th:href="@{/registro}">Crear cuenta de cliente</a>
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-link btn-sm p-0 text-decoration-none"
+                        type="button" data-bs-toggle="collapse"
+                        data-bs-target="#demoCredentials" aria-expanded="false"
+                        aria-controls="demoCredentials">
+                    Ver credenciales de demostración
+                </button>
+                <div class="collapse mt-2" id="demoCredentials">
+                    <div class="demo-credentials">
+                        <p class="demo-credentials__hint mb-2">
+                            <i class="bi bi-lightning-charge-fill me-1"></i>
+                            Haz clic en una credencial para cargarla en el formulario.
+                        </p>
+                        <button type="button" class="demo-credential"
+                                data-correo="admin@boloadmin.test"
+                                data-clave="admin123"
+                                data-rol="Administrador general">
+                            <span><strong>admin@boloadmin.test</strong> / admin123</span>
+                            <span class="demo-credential__meta">
+                                <span class="demo-credential__role">Administrador general</span>
+                                <i class="bi bi-arrow-right-circle-fill demo-credential__icon"></i>
+                            </span>
+                        </button>
+                        <button type="button" class="demo-credential"
+                                data-correo="recepcion@boloadmin.test"
+                                data-clave="recep123"
+                                data-rol="Recepcionista">
+                            <span><strong>recepcion@boloadmin.test</strong> / recep123</span>
+                            <span class="demo-credential__meta">
+                                <span class="demo-credential__role">Recepcionista</span>
+                                <i class="bi bi-arrow-right-circle-fill demo-credential__icon"></i>
+                            </span>
+                        </button>
+                        <button type="button" class="demo-credential"
+                                data-correo="cajero@boloadmin.test"
+                                data-clave="caja123"
+                                data-rol="Cajero">
+                            <span><strong>cajero@boloadmin.test</strong> / caja123</span>
+                            <span class="demo-credential__meta">
+                                <span class="demo-credential__role">Cajero</span>
+                                <i class="bi bi-arrow-right-circle-fill demo-credential__icon"></i>
+                            </span>
+                        </button>
+                        <button type="button" class="demo-credential"
+                                data-correo="coordinador@boloadmin.test"
+                                data-clave="coord123"
+                                data-rol="Coordinador de pistas">
+                            <span><strong>coordinador@boloadmin.test</strong> / coord123</span>
+                            <span class="demo-credential__meta">
+                                <span class="demo-credential__role">Coordinador de pistas</span>
+                                <i class="bi bi-arrow-right-circle-fill demo-credential__icon"></i>
+                            </span>
+                        </button>
+                        <button type="button" class="demo-credential"
+                                data-correo="tecnico@boloadmin.test"
+                                data-clave="tecn123"
+                                data-rol="Técnico de mantenimiento">
+                            <span><strong>tecnico@boloadmin.test</strong> / tecn123</span>
+                            <span class="demo-credential__meta">
+                                <span class="demo-credential__role">Técnico</span>
+                                <i class="bi bi-arrow-right-circle-fill demo-credential__icon"></i>
+                            </span>
+                        </button>
+                        <button type="button" class="demo-credential"
+                                data-correo="gerente@boloadmin.test"
+                                data-clave="gerente123"
+                                data-rol="Gerente">
+                            <span><strong>gerente@boloadmin.test</strong> / gerente123</span>
+                            <span class="demo-credential__meta">
+                                <span class="demo-credential__role">Gerente</span>
+                                <i class="bi bi-arrow-right-circle-fill demo-credential__icon"></i>
+                            </span>
+                        </button>
+                        <button type="button" class="demo-credential"
+                                data-correo="cliente@boloadmin.test"
+                                data-clave="cliente123"
+                                data-rol="Cliente">
+                            <span><strong>cliente@boloadmin.test</strong> / cliente123</span>
+                            <span class="demo-credential__meta">
+                                <span class="demo-credential__role">Cliente</span>
+                                <i class="bi bi-arrow-right-circle-fill demo-credential__icon"></i>
+                            </span>
+                        </button>
+                    </div>
+                    <p id="credentialStatus" class="credential-status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+
+            <p class="login-footnote">PROYECTO ACADÉMICO · SPRING BOOT + THYMELEAF</p>
+        </section>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+<script>
+    (() => {
+        const correoInput = document.getElementById('correo');
+        const claveInput = document.getElementById('clave');
+        const submitButton = document.querySelector('form button[type="submit"]');
+        const status = document.getElementById('credentialStatus');
+
+        document.querySelectorAll('.demo-credential').forEach((button) => {
+            button.addEventListener('click', () => {
+                correoInput.value = button.dataset.correo;
+                claveInput.value = button.dataset.clave;
+
+                status.textContent = `Credencial de ${button.dataset.rol} cargada. Pulsa «Entrar al sistema» para verificar.`;
+                status.classList.add('is-visible');
+
+                [correoInput, claveInput].forEach((input) => {
+                    input.classList.add('is-filled');
+                    window.setTimeout(() => input.classList.remove('is-filled'), 1400);
+                });
+
+                submitButton.focus();
+            });
+        });
+    })();
+</script>
+<script th:src="@{/js/motion.js}"></script>
+</body>
+</html>
