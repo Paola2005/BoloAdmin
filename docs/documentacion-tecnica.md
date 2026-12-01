@@ -120,7 +120,7 @@ Render.com:
 - `render.yaml` define un web service Docker en `plan: free`; la base MySQL es externa y se pedirá al crear el blueprint.
 - Render no ofrece runtime Java nativo, por eso se usa `Dockerfile` multi-etapa con JDK 21.
 - Render no ofrece MySQL gratuito: el servicio privado con disco es de pago y se eliminó del blueprint.
-- El blueprint aplica `BOLOADMIN_PROFILE=render` y pide `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER` y `BOLOADMIN_DB_PASSWORD` con `sync: false`.
+- El blueprint aplica `BOLOADMIN_PROFILE=render` y pide `MYSQL_ADDON_HOST`, `MYSQL_ADDON_PORT`, `MYSQL_ADDON_DB`, `MYSQL_ADDON_USER` y `MYSQL_ADDON_PASSWORD` con `sync: false`. Como alternativa, el perfil acepta `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER` y `BOLOADMIN_DB_PASSWORD`.
 - El perfil `render` usa `server.port=${PORT:8080}` y `spring.sql.init.data-locations` sin archivos de datos: **no hay precarga**.
 - Después del primer arranque se crea manualmente el usuario administrador con BCrypt.
 

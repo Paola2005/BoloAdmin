@@ -57,7 +57,7 @@ El archivo `src/main/resources/application-local.properties` contiene las creden
 
 El repositorio incluye `render.yaml` y `Dockerfile`. Render no tiene runtime Java nativo, por eso la app se despliega como contenedor Docker.
 
-**Modo gratuito:** el blueprint usa `plan: free` para el web service. Render **no ofrece MySQL gratuito** (el servicio privado con disco siempre es de pago), por lo que la base de datos debe ser externa. Al crear el blueprint, Render pedirá `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER` y `BOLOADMIN_DB_PASSWORD` (`sync: false`).
+**Modo gratuito:** el blueprint usa `plan: free` para el web service. Render **no ofrece MySQL gratuito** (el servicio privado con disco siempre es de pago), por lo que la base de datos debe ser externa. Al crear el blueprint, Render pedirá `MYSQL_ADDON_HOST`, `MYSQL_ADDON_DB`, `MYSQL_ADDON_USER` y `MYSQL_ADDON_PASSWORD`; el puerto se fija en `3306`. También se pueden usar `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER` y `BOLOADMIN_DB_PASSWORD` si se prefiere pasar un JDBC completo.
 
 1. En Render: **New → Blueprint** y seleccionar este repositorio, o usar el enlace directo: https://render.com/deploy?repo=https://github.com/Paola2005/BoloAdmin
 2. El blueprint crea solo `boloadmin`: web service Docker gratuito con health check en `/login`.
@@ -74,7 +74,7 @@ Para generar el hash se puede usar cualquier utilidad BCrypt; las credenciales d
 Variables aplicadas por el blueprint:
 
 - `BOLOADMIN_PROFILE=render`
-- `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER`, `BOLOADMIN_DB_PASSWORD` (pedidas al crear el blueprint)
+- `MYSQL_ADDON_HOST`, `MYSQL_ADDON_PORT=3306`, `MYSQL_ADDON_DB`, `MYSQL_ADDON_USER`, `MYSQL_ADDON_PASSWORD` (pedidas al crear el blueprint)
 - `PORT` (inyectado por Render; `server.port=${PORT:8080}`)
 
 El perfil `render` está en `src/main/resources/application-render.properties`.

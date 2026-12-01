@@ -2,8 +2,8 @@
 #
 # IMPORTANTE: Render NO ofrece MySQL gratuito. El servicio web puede ser
 # gratis (plan free), pero la base de datos debe ser externa.
-# El usuario proporciona la URL/usuario/contraseña de su MySQL al crear
-# el blueprint (envVars con sync: false).
+# El blueprint pide las variables MYSQL_ADDON_* de un proveedor externo
+# (por ejemplo Clever Cloud) y NO las guarda en el repositorio.
 #
 # Limites del plan free de Render:
 #   - 0.1 CPU / 512 MB RAM
@@ -24,9 +24,13 @@ services:
     envVars:
       - key: BOLOADMIN_PROFILE
         value: render
-      - key: BOLOADMIN_DB_URL
+      - key: MYSQL_ADDON_HOST
         sync: false
-      - key: BOLOADMIN_DB_USER
+      - key: MYSQL_ADDON_PORT
+        value: "3306"
+      - key: MYSQL_ADDON_DB
         sync: false
-      - key: BOLOADMIN_DB_PASSWORD
+      - key: MYSQL_ADDON_USER
+        sync: false
+      - key: MYSQL_ADDON_PASSWORD
         sync: false
