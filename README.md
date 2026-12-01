@@ -55,13 +55,13 @@ El archivo `src/main/resources/application-local.properties` contiene las creden
 
 ## Despliegue en Render.com
 
-El repositorio incluye `render.yaml` y `Dockerfile`. Render no tiene runtime Java nativo, por eso la app se despliega como contenedor Docker y MySQL corre como servicio privado con disco persistente.
+El repositorio incluye `render.yaml` y `Dockerfile`. Render no tiene runtime Java nativo, por eso la app se despliega como contenedor Docker.
+
+**Modo gratuito:** el blueprint usa `plan: free` para el web service. Render **no ofrece MySQL gratuito** (el servicio privado con disco siempre es de pago), por lo que la base de datos debe ser externa. Al crear el blueprint, Render pedirá `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER` y `BOLOADMIN_DB_PASSWORD` (`sync: false`).
 
 1. En Render: **New → Blueprint** y seleccionar este repositorio, o usar el enlace directo: https://render.com/deploy?repo=https://github.com/Paola2005/BoloAdmin
-2. El blueprint crea:
-   - `boloadmin-mysql`: MySQL 8 privado, base `boloadmin`, usuario `boloadmin` y contraseña generada.
-   - `boloadmin`: web service Docker con health check en `/login`.
-3. Al arrancar, la app crea las tablas con `db/schema.sql` **sin insertar datos de prueba**.
+2. El blueprint crea solo `boloadmin`: web service Docker gratuito con health check en `/login`.
+3. Proporciona una MySQL externa accesible desde Render. La app crea las tablas con `db/schema.sql` **sin insertar datos de prueba**.
 4. Crear el primer administrador en la base real:
 
 ```sql
@@ -74,10 +74,12 @@ Para generar el hash se puede usar cualquier utilidad BCrypt; las credenciales d
 Variables aplicadas por el blueprint:
 
 - `BOLOADMIN_PROFILE=render`
-- `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER`, `BOLOADMIN_DB_PASSWORD` (desde el servicio MySQL)
+- `BOLOADMIN_DB_URL`, `BOLOADMIN_DB_USER`, `BOLOADMIN_DB_PASSWORD` (pedidas al crear el blueprint)
 - `PORT` (inyectado por Render; `server.port=${PORT:8080}`)
 
 El perfil `render` está en `src/main/resources/application-render.properties`.
+
+Límites del plan gratuito de Render: 0.1 CPU / 512 MB, suspensión tras 15 minutos sin tráfico con arranque de ~1 minuto, 750 horas de instancia al mes, sin disco persistente ni SSH. Render indica que el plan free no es para producción.
 
 ## Base de datos remota en Clever Cloud
 
